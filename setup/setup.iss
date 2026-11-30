@@ -66,6 +66,8 @@ Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%
 Source: "..\output\x64\vs12\Release Max 2022\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: Max2022x64
 Source: "..\output\x64\vs12\Release Max 2022\OgreMain.dll"; DestDir: "{%ADSK_3DSMAX_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: Max2022x64
 Source: "..\output\x64\vs12\Release Max 2022\OgreMeshLodGenerator.dll"; DestDir: "{%ADSK_3DSMAX_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: Max2022x64
+; Max 2025 build has Ogre linked statically (single file, no runtime DLLs)
+Source: "..\output\x64\vs12\Release Max 2025\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2025}\plugins"; Flags: ignoreversion 64bit; Components: Max2025x64
 
 Source: "..\output\Win32\vs12\Release Max 2012\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x32_2012}\plugins"; Flags: ignoreversion; Components: MaxDes2012x32
 Source: "..\output\Win32\vs12\Release Max 2013\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x32_2013}\plugins"; Flags: ignoreversion; Components: MaxDes2013x32
@@ -82,6 +84,7 @@ Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%
 Source: "..\output\x64\vs12\Release Max 2022\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2022x64
 Source: "..\output\x64\vs12\Release Max 2022\OgreMain.dll"; DestDir: "{%ADSK_MAXDES_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2022x64
 Source: "..\output\x64\vs12\Release Max 2022\OgreMeshLodGenerator.dll"; DestDir: "{%ADSK_MAXDES_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2022x64
+Source: "..\output\x64\vs12\Release Max 2025\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2025}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2025x64
 
 [Icons]
 
@@ -111,6 +114,7 @@ Name: "Max2019x64"; Description: "Install for 3dsMax 2019 64bit"; Types: custom 
 Name: "Max2020x64"; Description: "Install for 3dsMax 2020 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_3DSMAX_x64_2020}'), True); 
 Name: "Max2021x64"; Description: "Install for 3dsMax 2021 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_3DSMAX_x64_2021}'), True);
 Name: "Max2022x64"; Description: "Install for 3dsMax 2022 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_3DSMAX_x64_2022}'), True);
+Name: "Max2025x64"; Description: "Install for 3dsMax 2025 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_3DSMAX_x64_2025}'), True);
 
 Name: "MaxDes2012x32"; Description: "Install for 3dsMax Design 2012 32bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x32_2012}'), False);
 Name: "MaxDes2012x64"; Description: "Install for 3dsMax Design 2012 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x64_2012}'), True);
@@ -125,6 +129,7 @@ Name: "MaxDes2019x64"; Description: "Install for 3dsMax Design 2019 64bit"; Type
 Name: "MaxDes2020x64"; Description: "Install for 3dsMax Design 2020 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x64_2020}'), True);  
 Name: "MaxDes2021x64"; Description: "Install for 3dsMax Design 2021 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x64_2021}'), True);
 Name: "MaxDes2022x64"; Description: "Install for 3dsMax Design 2022 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x64_2022}'), True);
+Name: "MaxDes2025x64"; Description: "Install for 3dsMax Design 2025 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x64_2025}'), True);
 [Code]
 
 function dirCheck(DirName: String; w64 : Boolean): Boolean;

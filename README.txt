@@ -16,7 +16,11 @@ Ogre forum thread : http://www.ogre3d.org/forums/viewtopic.php?f=8&t=68688
 Documentation (docs/ directory) :
  - docs/使用说明.md       : user guide - install, export dialog reference, Ogre version choice, FAQ (Chinese)
  - docs/Max2022Support.md : 3ds Max 2022 support - dependency layout, source adaptations, build & verification notes (Chinese)
+#Version 3.2.5 : November 30 2026
 
+	- (EasyOgreExporter.dle for 3ds max 2025)Add support for physical material and glft material
+	- (EasyOgreExporter.dle for 3ds max 2025)Add support for physical material and glft material
+	
 #Version 3.2.4 : November 30 2026
 
  - Native 3ds Max 2022 (x64) support : new "Release Max 2022|x64" configuration in EasyOgreExporter_vs15.vcxproj,
