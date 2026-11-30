@@ -698,11 +698,8 @@ namespace EasyOgreExporter
       if (*newDcl != *(m_Mesh->sharedVertexData->vertexDeclaration))
       {
         // Usages don't matter here since we're onlly exporting
-        Ogre::BufferUsageList bufferUsages;
-        for (size_t u = 0; u <= newDcl->getMaxSource(); ++u)
-          bufferUsages.push_back(Ogre::HardwareBuffer::HBU_STATIC_WRITE_ONLY);
-
-        m_Mesh->sharedVertexData->reorganiseBuffers(newDcl, bufferUsages);
+        // Ogre 14: BufferUsageList became private; use the overload without usage list
+        m_Mesh->sharedVertexData->reorganiseBuffers(newDcl);
       }
     }
 
@@ -726,17 +723,21 @@ namespace EasyOgreExporter
         if (*newDcl != *(sm->vertexData->vertexDeclaration))
         {
           // Usages don't matter here since we're onlly exporting
-          Ogre::BufferUsageList bufferUsages;
-          for (size_t u = 0; u <= newDcl->getMaxSource(); ++u)
-            bufferUsages.push_back(Ogre::HardwareBuffer::HBU_STATIC_WRITE_ONLY);
-
-          sm->vertexData->reorganiseBuffers(newDcl, bufferUsages);
+          // Ogre 14: BufferUsageList became private; use the overload without usage list
+          sm->vertexData->reorganiseBuffers(newDcl);
         }
       }
       subIdx++;
     }
 
     // Export the binary mesh
+#if OGRE_VERSION_MAJOR >= 14
+    // Ogre 14+ gates pre-1.8 mesh write formats behind this static flag (default off),
+    // which made "Ogre 1.7/1.4/1.0" targets fail with "Cannot find serializer implementation".
+    // 13.x and earlier register all versions unconditionally and lack this API.
+    // Must be enabled BEFORE constructing the serializer (its ctor builds the version table).
+    Ogre::MeshSerializer::enablePre1_8Formats(true);
+#endif
     Ogre::MeshSerializer serializer;
     std::string meshfile = makeOutputPath(m_params.outputDir, m_params.meshOutputDir, optimizeFileName(m_name), "mesh");
 

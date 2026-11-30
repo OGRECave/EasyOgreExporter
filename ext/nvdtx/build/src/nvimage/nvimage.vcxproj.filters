@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\FloatImage.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\Filter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\Image.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\ImageIO.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\ColorBlock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\BlockDXT.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\HoleFilling.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\DirectDrawSurface.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\Quantize.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\NormalMap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\NormalMipmap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\nvimage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\FloatImage.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\Filter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\Image.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\ImageIO.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\ColorBlock.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\BlockDXT.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\HoleFilling.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\DirectDrawSurface.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\Quantize.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\NormalMap.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\NormalMipmap.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\PsdFile.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\TgaFile.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvimage\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{56AD9EAA-F4E2-3C19-90BC-04C780444761}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{42B78803-6E2A-327B-8D43-0C5D61156D45}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,347 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D32D245C-2458-38A7-9A9C-3370602E2BA5}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>nvtt</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">nvtt.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">nvtt</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">nvtt.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">nvtt</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">nvtt.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">nvtt</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">nvtt.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">nvtt</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;__SSE2__;__SSE__;__MMX__;NVTT_EXPORTS;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;__SSE2__;__SSE__;__MMX__;NVTT_EXPORTS;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <MinimalRebuild></MinimalRebuild>
+      <OmitFramePointers>true</OmitFramePointers>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <WholeProgramOptimization>true</WholeProgramOptimization>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;__SSE2__;__SSE__;__MMX__;NVTT_EXPORTS;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;__SSE2__;__SSE__;__MMX__;NVTT_EXPORTS;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;__SSE2__;__SSE__;__MMX__;NVTT_EXPORTS;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;__SSE2__;__SSE__;__MMX__;NVTT_EXPORTS;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <RuntimeTypeInfo>true</RuntimeTypeInfo>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;__SSE2__;__SSE__;__MMX__;NVTT_EXPORTS;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;__SSE2__;__SSE__;__MMX__;NVTT_EXPORTS;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>E:\MyProjects\EasyOgreExporter\ext\nvdtx\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src;E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule E:/MyProjects/EasyOgreExporter/ext/nvdtx/src/nvtt/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/MyProjects/EasyOgreExporter/ext/nvdtx -BE:/MyProjects/EasyOgreExporter/ext/nvdtx/build --check-stamp-file E:/MyProjects/EasyOgreExporter/ext/nvdtx/build/src/nvtt/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule E:/MyProjects/EasyOgreExporter/ext/nvdtx/src/nvtt/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/MyProjects/EasyOgreExporter/ext/nvdtx -BE:/MyProjects/EasyOgreExporter/ext/nvdtx/build --check-stamp-file E:/MyProjects/EasyOgreExporter/ext/nvdtx/build/src/nvtt/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule E:/MyProjects/EasyOgreExporter/ext/nvdtx/src/nvtt/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/MyProjects/EasyOgreExporter/ext/nvdtx -BE:/MyProjects/EasyOgreExporter/ext/nvdtx/build --check-stamp-file E:/MyProjects/EasyOgreExporter/ext/nvdtx/build/src/nvtt/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule E:/MyProjects/EasyOgreExporter/ext/nvdtx/src/nvtt/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/MyProjects/EasyOgreExporter/ext/nvdtx -BE:/MyProjects/EasyOgreExporter/ext/nvdtx/build --check-stamp-file E:/MyProjects/EasyOgreExporter/ext/nvdtx/build/src/nvtt/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\nvtt.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\nvtt.cpp" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\Compressor.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\Compressor.cpp" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\nvtt_wrapper.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\nvtt_wrapper.cpp" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressDXT.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressDXT.cpp" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressRGB.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressRGB.cpp" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\QuickCompressDXT.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\QuickCompressDXT.cpp" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\OptimalCompressDXT.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\OptimalCompressDXT.cpp" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\SingleColorLookup.h" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressionOptions.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressionOptions.cpp" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\InputOptions.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\InputOptions.cpp" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\OutputOptions.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\OutputOptions.cpp" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaUtils.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaUtils.cpp" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaMath.h" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\Bitmaps.h" />
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaCompressDXT.h" />
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaCompressDXT.cpp" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\ZERO_CHECK.vcxproj">
+      <Project>{268570BF-CC3E-3395-BC1D-FA66090DBC23}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvcore\nvcore.vcxproj">
+      <Project>{CC8FB523-1B7A-375A-A5E7-ABF58821A29D}</Project>
+      <Name>nvcore</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvimage\nvimage.vcxproj">
+      <Project>{8B2F15B6-3CC6-3305-AE02-A910E51850C5}</Project>
+      <Name>nvimage</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvmath\nvmath.vcxproj">
+      <Project>{9CC9339C-2820-3A66-B59F-F99890A1AC6D}</Project>
+      <Name>nvmath</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvcore\poshlib\posh.vcxproj">
+      <Project>{417C5CDA-E720-357F-8E6A-3F6AED885985}</Project>
+      <Name>posh</Name>
+    </ProjectReference>
+    <ProjectReference Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\squish\squish.vcxproj">
+      <Project>{3519A3D3-DCC8-34A6-8B89-31B2DA7CA721}</Project>
+      <Name>squish</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

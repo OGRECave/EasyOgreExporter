@@ -1,0 +1,16 @@
+E:\dependencies\tinyxml\tinystr.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\tinystr.obj
+E:\dependencies\tinyxml\tinyxml.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\tinyxml.obj
+E:\dependencies\tinyxml\tinyxmlerror.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\tinyxmlerror.obj
+E:\dependencies\tinyxml\tinyxmlparser.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\tinyxmlparser.obj
+E:\dependencies\tinyxml\xmltest.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\xmltest.obj
+E:\MyProjects\EasyOgreExporter\source\DllEntry.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\DllEntry.obj
+E:\MyProjects\EasyOgreExporter\source\EasyOgreExporterLog.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\EasyOgreExporterLog.obj
+E:\MyProjects\EasyOgreExporter\source\ExData.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\ExData.obj
+E:\MyProjects\EasyOgreExporter\source\ExMaterial.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\ExMaterial.obj
+E:\MyProjects\EasyOgreExporter\source\ExMaterialSet.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\ExMaterialSet.obj
+E:\MyProjects\EasyOgreExporter\source\ExMesh.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\ExMesh.obj
+E:\MyProjects\EasyOgreExporter\source\ExOgreConverter.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\ExOgreConverter.obj
+E:\MyProjects\EasyOgreExporter\source\ExScene.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\ExScene.obj
+E:\MyProjects\EasyOgreExporter\source\ExShader.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\ExShader.obj
+E:\MyProjects\EasyOgreExporter\source\ExSkeleton.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\ExSkeleton.obj
+E:\MyProjects\EasyOgreExporter\source\ogreExporter.cpp;E:\MyProjects\EasyOgreExporter\intermediate\x64\vs12\Release Max 2022\ogreExporter.obj

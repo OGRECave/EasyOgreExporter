@@ -1,0 +1,10 @@
+^E:\MYPROJECTS\EASYOGREEXPORTER\EXT\NVDTX\BUILD\CMAKEFILES\FDE75E0383E61DE3411B2E7964A776B2\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/MyProjects/EasyOgreExporter/ext/nvdtx -BE:/MyProjects/EasyOgreExporter/ext/nvdtx/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file E:/MyProjects/EasyOgreExporter/ext/nvdtx/build/NV.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

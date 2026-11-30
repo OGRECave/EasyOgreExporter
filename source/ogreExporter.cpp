@@ -604,7 +604,7 @@ int	OgreSceneExporter::DoExport(const TCHAR* name, ExpInterface* pExpInterface, 
   
   int unitType = 0;
   float unitScale = 0;
-  GetMasterUnitInfo(&unitType, &unitScale);
+  GetSystemUnitInfo(&unitType, &unitScale); // Max 2022 SDK: GetMasterUnitInfo deprecated and dropped from core.lib
   params.lum = ConvertToMeter(unitType) * unitScale;
 
 #ifdef UNICODE
@@ -1032,7 +1032,7 @@ bool OgreExporter::exportScene()
   Ogre::LogManager::getSingleton().createLog("Ogre.log", true);
   Ogre::ResourceGroupManager rgm;
   Ogre::MeshManager meshMgr;
-  Ogre::OldSkeletonManager skelMgr;
+  Ogre::SkeletonManager skelMgr;
   Ogre::MaterialManager matMgr;
   Ogre::DefaultHardwareBufferManager hardwareBufMgr;
   Ogre::LodStrategyManager lodstrategymanager;  
@@ -1442,6 +1442,7 @@ class EasyOgreExporterClassDesc:public ClassDesc2
   int 			IsPublic() { return TRUE; }
   void *			Create(BOOL loading = FALSE) { return new EasyOgreExporter::OgreSceneExporter(); }
   const TCHAR *	ClassName() { return _T("OgreExporter"); }
+  const MCHAR*	NonLocalizedClassName() { return _T("OgreExporter"); } // pure virtual added in Max 2022 SDK; keep en-US name for MAXScript compat
   SClass_ID		SuperClassID() { return SCENE_EXPORT_CLASS_ID; }
   Class_ID		ClassID() { return Class_ID(0x6a042a9d, 0x75b54fc4); }
   const TCHAR* 	Category() { return _T("OGRE"); }

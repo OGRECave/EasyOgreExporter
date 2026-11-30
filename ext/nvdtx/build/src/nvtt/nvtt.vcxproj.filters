@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\nvtt.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\Compressor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\nvtt_wrapper.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressDXT.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressRGB.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\QuickCompressDXT.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\OptimalCompressDXT.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressionOptions.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\InputOptions.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\OutputOptions.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaUtils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaCompressDXT.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\nvtt.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\Compressor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\nvtt_wrapper.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressDXT.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressRGB.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\QuickCompressDXT.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\OptimalCompressDXT.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\SingleColorLookup.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressionOptions.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\InputOptions.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\OutputOptions.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaUtils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaMath.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\Bitmaps.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaCompressDXT.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{56AD9EAA-F4E2-3C19-90BC-04C780444761}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{42B78803-6E2A-327B-8D43-0C5D61156D45}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
