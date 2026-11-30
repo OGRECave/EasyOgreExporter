@@ -89,7 +89,7 @@ Automatic : run setup\release\EOEMax.exe (built from setup\setup.iss with Inno S
 
 Manual : close 3ds Max first (otherwise the .dle is locked), then copy the files from
  output\x64\vs12\Release Max <year>\ into <Max install dir>\plugins\
- - Max 9 .. 2020 (and 2021, which reuses the 2020 build) : EasyOgreExporter.dle only (Ogre linked statically)
+ - Max 9 .. 2022 (and 2021, which reuses the 2022 build) : EasyOgreExporter.dle only (Ogre linked statically)
  - Max 2022 : EasyOgreExporter.dle + OgreMain.dll + OgreMeshLodGenerator.dll (Ogre linked dynamically)
 
 Check : Customize > Plug-in Manager > EasyOgreExporter.dle should read "Loaded".
@@ -103,7 +103,7 @@ Note: This option may be missing in some streamlined versions or update packages
 Keep the UI scheme on the right as DefaultUI
 Click Set → close the window
 Fully shut down 3ds Max and reopen it for changes to take effect
-After activation: The default renderer for new scenes will be Scanline, and the default material will be Standard (Legacy), consistent with Max 2020.
+After activation: The default renderer for new scenes will be Scanline, and the default material will be Standard (Legacy), consistent with Max 2022.
 
 Build
 -----
@@ -128,7 +128,7 @@ A) Legacy configurations (Max 9 .. 2020) : Ogre linked STATICALLY
 B) Max 2022 configuration ("Release Max 2022|x64") : Ogre linked DYNAMICALLY
  - Ogre 14.6 SDK (official prebuilt, msvc142-x64) under ext/ogre3d_secure_scl/vs15/x64 :
    include/ and bin/ (junctions are fine), lib/Release/ holding the .lib files
-   Note : ext/ogre3d_secure_scl/vs15/x64/lib/Release is shared with the vs15 "Release Max 2020" configuration.
+   Note : ext/ogre3d_secure_scl/vs15/x64/lib/Release is shared with the vs15 "Release Max 2022" configuration.
    With the official SDK in place that configuration does NOT link (it needs the *Static.lib set).
  - 3ds Max 2022 SDK : include/ (plus CS/, IGame/, the Morpher sample headers and wm3.h) in ext/2022/include,
    lib/x64/Release (+ Morpher.lib) in ext/2022/libx64
@@ -161,4 +161,4 @@ Known limitations
 -----------------
  - Export only : this code base contains the SceneExport plugin, no Ogre -> Max importer
  - Max 2022 build : see the "NOT yet verified" list of version 3.2.4 above
- - The legacy .dle files shipped in output\ (Max 9 .. 2020) were built by the original author and were not rebuilt here
+ - The legacy .dle files shipped in output\ (Max 9 .. 2022) were built by the original author and were not rebuilt here
