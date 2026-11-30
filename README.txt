@@ -13,6 +13,29 @@
 Ogre wiki page : http://www.ogre3d.org/tikiwiki/Easy+Ogre+Exporter
 Ogre forum thread : http://www.ogre3d.org/forums/viewtopic.php?f=8&t=68688
 
+Documentation (docs/ directory) :
+ - docs/使用说明.md       : user guide - install, export dialog reference, Ogre version choice, FAQ (Chinese)
+ - docs/Max2022Support.md : 3ds Max 2022 support - dependency layout, source adaptations, build & verification notes (Chinese)
+
+#Version 3.2.4 : November 30 2026
+
+ - Native 3ds Max 2022 (x64) support : new "Release Max 2022|x64" configuration in EasyOgreExporter_vs15.vcxproj,
+   built with Visual Studio 2022 (v143) against the 3ds Max 2022 SDK and the Ogre 14.6 SDK
+ - Ogre 14.x API adaptation (Old* compatibility classes removed, BufferUsageList made private, legacy mesh
+   write formats gated) - all changes are guarded so that the older configurations still compile
+ - Fix : exporting with the "Ogre 1.7 / 1.4 / 1.0" mesh version failed with
+   "Cannot find serializer implementation for specified version" when built against Ogre 14.x.
+   The exporter now enables the pre-1.8 write formats before constructing the serializer
+ - Max 2022 build links Ogre DYNAMICALLY : OgreMain.dll and OgreMeshLodGenerator.dll must sit next to
+   EasyOgreExporter.dle in the Max plugins folder (older configurations still link Ogre statically and
+   ship as a single .dle). See "Build" below for the reason
+ - Max 2022 SDK adaptation : ClassDesc::NonLocalizedClassName(), GetMasterUnitInfo -> GetSystemUnitInfo
+ - Installer (setup\setup.iss) : Inno Setup 6 compatibility (MinVersion 6.1sp1, {commonpf}, removed the
+   replacesameversion flags), 2021 component reuses the 2020 binary, 2022 component installs .dle + 2 Ogre DLLs
+ - Verified on Max 2022 : plugin loads, export runs and produces .scene / .material / .mesh (Latest format)
+   NOT yet verified : Ogre 1.4 export after the fix, skeletal animation, DDS conversion, CG programs,
+   camera / light export, installer end-to-end run
+
 #Version 3.2.0 : September 25 2018
 
  - Ogre Scene file
@@ -49,26 +72,93 @@ This attributes can be added from the Object property dialog in Max
 Materials use :
  - disable "PreMultiplied Alpha" option on diffuse textures with an alpha channel to use alpha_rejection (usefull for folliages)
 
- - Setup (automatic install)
-   
+Ogre version selector (export dialog) :
+ - Latest / 1.10 -> [MeshSerializer_v1.100], 1.8 -> v1.8, 1.7 -> v1.41, 1.4 -> v1.40, 1.0 -> v1.30
+ - pick the lowest version your target engine can read; newer engines read older formats
+ - .skeleton files are always written as SKELETON_VERSION_1_0 regardless of this choice
+ - materials with a diffuse texture are exported with ambient / diffuse = 1 1 1 1 on purpose :
+   the fixed function pipeline multiplies texture x diffuse, while in Max a 100 % map replaces the color swatch
 
-#Build
-to build the exporter it's a little complicated because of some max sdk components :/
 
-- create an ext directory in EOE project directory
+Install
+-------
 
-Ogre 32 & 64b in static :
-- rebuild all Ogre dependencies with _SECURE_SCL=0 in preprocessor
-- rebuild ogre with _SECURE_SCL=0 in preprocessor
+Automatic : run setup\release\EOEMax.exe (built from setup\setup.iss with Inno Setup 6, about 49 MB, all Max versions).
+ Only the Max installations detected through the ADSK_3DSMAX_x64_<year> / ADSK_MAXDES_x64_<year> environment
+ variables are listed in the components page; the installer also runs the matching VC++ redistributable.
 
-- copy the ogre 32 to ext/ogre3d_secure_scl/sdk/static (bin/, lib/, include/)
-- copy the ogre 64 to ext/ogre3d_secure_scl/sdk_x64/static (bin/, lib/, include/)
+Manual : close 3ds Max first (otherwise the .dle is locked), then copy the files from
+ output\x64\vs12\Release Max <year>\ into <Max install dir>\plugins\
+ - Max 9 .. 2020 (and 2021, which reuses the 2020 build) : EasyOgreExporter.dle only (Ogre linked statically)
+ - Max 2022 : EasyOgreExporter.dle + OgreMain.dll + OgreMeshLodGenerator.dll (Ogre linked dynamically)
+
+Check : Customize > Plug-in Manager > EasyOgreExporter.dle should read "Loaded".
+Export settings are stored in <PlugCFG dir>\EasyOgreExporter\config.xml, the export log is written as
+easyOgreExporter.log next to the .scene file (Ogre.log goes to the Max process current directory).
+
+Steps to switch to MAX.Legacy in 3ds Max 2022：
+Top menu: Customize → Custom UI & Defaults Switcher (Autodesk)
+Find MAX.Legacy in the [Initial settings for tool options] list on the left
+Note: This option may be missing in some streamlined versions or update packages; it is only available in the original full installation package.
+Keep the UI scheme on the right as DefaultUI
+Click Set → close the window
+Fully shut down 3ds Max and reopen it for changes to take effect
+After activation: The default renderer for new scenes will be Scanline, and the default material will be Standard (Legacy), consistent with Max 2020.
+
+Build
+-----
+
+Baseline project file : EasyOgreExporter_vs15.vcxproj (EasyOgreExporter_vs15.sln), Visual Studio 2022.
+The vs9 / vs10 / vs12 project files are legacy and only cover the older Max versions.
+
+Create an "ext" directory in the project directory. What goes there depends on the configuration :
+
+A) Legacy configurations (Max 9 .. 2020) : Ogre linked STATICALLY
+ - These configurations link OgreMainStatic.lib (+ OgreMeshLodGeneratorStatic.lib) together with
+   FreeImage.lib, cg.lib, freetype.lib, zlib.lib, zziplib.lib, i.e. an OGRE_STATIC build of Ogre and of its
+   dependencies with _SECURE_SCL=0. The original author used the prebuilt "ogre3d_secure_scl" dependency
+   set from OpenSpace3D. The official Ogre SDKs do NOT contain these static libs (see "Why the difference").
+ - rebuild all Ogre dependencies with _SECURE_SCL=0 in preprocessor
+ - rebuild ogre with _SECURE_SCL=0 in preprocessor
+ - layout expected by the project files (each with include/ and lib/Release/, bin/ for the dll tools) :
+     vs9 / vs10 projects : ext/ogre3d_secure_scl/sdk/static (32 bit), ext/ogre3d_secure_scl/sdk_x64/static (64 bit)
+     vs12 / vs15 projects : ext/ogre3d_secure_scl/vs10/x32, vs10/x64, vs11/x64, vs14/x64 (one per toolset)
+   Exact paths : AdditionalIncludeDirectories / AdditionalLibraryDirectories of the configuration.
+
+B) Max 2022 configuration ("Release Max 2022|x64") : Ogre linked DYNAMICALLY
+ - Ogre 14.6 SDK (official prebuilt, msvc142-x64) under ext/ogre3d_secure_scl/vs15/x64 :
+   include/ and bin/ (junctions are fine), lib/Release/ holding the .lib files
+   Note : ext/ogre3d_secure_scl/vs15/x64/lib/Release is shared with the vs15 "Release Max 2020" configuration.
+   With the official SDK in place that configuration does NOT link (it needs the *Static.lib set).
+ - 3ds Max 2022 SDK : include/ (plus CS/, IGame/, the Morpher sample headers and wm3.h) in ext/2022/include,
+   lib/x64/Release (+ Morpher.lib) in ext/2022/libx64
+ - NVIDIA Texture Tools 2.0.8 sources + static libs in ext/nvdtx (libs under ext/nvdtx/sdkx64vs15/lib/static)
+ - TinyXML sources compiled directly by the project (E:\dependencies\tinyxml in the current project file)
+ - no MFC on the build machine : ext/2022/rc_shim/afxres.h is a minimal replacement used by the .rc
+
+   msbuild EasyOgreExporter_vs15.vcxproj /t:Build /p:Configuration="Release Max 2022" /p:Platform=x64 /m
+
+ The PostBuild step copies OgreMain.dll and OgreMeshLodGenerator.dll next to the produced .dle.
+ A full rebuild takes about 30 s and produces output\x64\vs12\Release Max 2022\EasyOgreExporter.dle (578 KB).
+
+Why the difference : the official Ogre SDKs for Windows (13.6.5, 14.6, ...) are dynamic builds. Their lib/*.lib
+are import libraries (dumpbin shows __imp_ symbols and bin/OgreMain.dll is present), not static libs.
+To get a single-file .dle for Max 2022 you would have to build Ogre from source with OGRE_STATIC=ON.
 
 Max SDK: (for each max sdk ^^)
-- build the maxsdk\samples\modifiers\morpher lib in 32 & 64b
-- copy max sdk in ext/maxversion ex: ext/2012/include, ext/2012/lib, ext/2012/libx64
-- also copy the morpher sample lib and include in the corresponding directories
+ - build the maxsdk\samples\modifiers\morpher lib in 32 & 64b
+ - copy max sdk in ext/maxversion ex: ext/2012/include, ext/2012/lib, ext/2012/libx64
+ - also copy the morpher sample lib and include in the corresponding directories
 
-Then you can open the EOE vcproj and build.
+Then you can open the EOE project and build the configuration matching your Max version.
 
 To debug in max you need to build in hybrid mode and launch max from the debugger
+
+Note : edit the *.vcxproj files with care - some text tools turn the literal "\n" of paths such as ext\nvdtx
+into a real line break and corrupt the project file.
+
+Known limitations
+-----------------
+ - Export only : this code base contains the SceneExport plugin, no Ogre -> Max importer
+ - Max 2022 build : see the "NOT yet verified" list of version 3.2.4 above
+ - The legacy .dle files shipped in output\ (Max 9 .. 2020) were built by the original author and were not rebuilt here
