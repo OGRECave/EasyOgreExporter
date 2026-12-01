@@ -141,7 +141,7 @@ namespace EasyOgreExporter
   {
     mSkinList.push_back(skinmod->GetMaxModifier());
     mSkinNodeList.push_back(node->GetMaxNode());
-    IBipMaster* bipMaster = GetBipedMasterInterface(skinmod);
+    IBipDriver* bipMaster = GetBipedMasterInterface(skinmod);
     DWORD prevBipMode = bipMaster ? bipMaster->GetActiveModes() : 0;
     mSkinLastStateList.push_back(prevBipMode);
     ReleaseBipedMasterInterface(skinmod, bipMaster);
@@ -153,7 +153,7 @@ namespace EasyOgreExporter
     {
       Modifier* skinmod = mSkinList[i];
       INode* node = mSkinNodeList[i];
-      IBipMaster* bipMaster = GetBipedMasterInterface(skinmod, node);
+      IBipDriver* bipMaster = GetBipedMasterInterface(skinmod, node);
       DWORD prevBipMode = bipMaster ? bipMaster->GetActiveModes() : 0;
 
       if (bipMaster)
@@ -171,7 +171,7 @@ namespace EasyOgreExporter
     {
       Modifier* skinmod = mSkinList[i];
       INode* node = mSkinNodeList[i];
-      IBipMaster* bipMaster = GetBipedMasterInterface(skinmod, node);
+      IBipDriver* bipMaster = GetBipedMasterInterface(skinmod, node);
       DWORD prevBipMode = bipMaster ? bipMaster->GetActiveModes() : 0;
 
       if (bipMaster)

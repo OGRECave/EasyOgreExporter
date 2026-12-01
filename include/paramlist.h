@@ -22,6 +22,9 @@
 #define PARAMLIST_H
 
 #include "ExPrerequisites.h"
+#include <Ogre.h>
+#include <OgreMeshSerializer.h>
+#include <OgreSkeletonSerializer.h>
 
 namespace EasyOgreExporter
 {

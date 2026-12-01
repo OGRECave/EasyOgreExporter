@@ -23,7 +23,10 @@
 #include "IMixer8.h"
 #include "iInstanceMgr.h"
 #include "MeshNormalSpec.h"
+#include <BipedApi.h>
 #include <iostream>
+#include <sstream>
+#include <fstream>
 
 #ifdef PRE_MAX_2010
 #include "IPathConfigMgr.h"
@@ -210,7 +213,7 @@ inline bool IsBone(INode *pNode)
 
   // bided
   Control* cont = pNode->GetTMController();   
-  if(cont->ClassID() == BIPSLAVE_CONTROL_CLASS_ID ||       //others biped parts    
+  if(cont->ClassID() == BIPDRIVEN_CONTROL_CLASS_ID ||       //others biped parts    
           cont->ClassID() == BIPBODY_CONTROL_CLASS_ID)     //biped root "Bip01"     
   {
     return true;
@@ -230,7 +233,7 @@ inline bool IsBiped(INode *pNode)
 
   // bided
   Control* cont = pNode->GetTMController();   
-  if(cont->ClassID() == BIPSLAVE_CONTROL_CLASS_ID ||       //others biped parts    
+  if(cont->ClassID() == BIPDRIVEN_CONTROL_CLASS_ID ||       //others biped parts    
           cont->ClassID() == BIPBODY_CONTROL_CLASS_ID ||   //biped root "Bip01"
           cont->ClassID() == SKELOBJ_CLASS_ID ||
           cont->ClassID() == BIPED_CLASS_ID)
@@ -435,12 +438,12 @@ inline Matrix3 GetLocalNodeMatrix(INode *node, Matrix3 offsetTM, bool yUp = fals
 
 
 //Biped interface
-inline IBipMaster* GetBipedMasterInterface(Modifier* skinmod, INode* node)
+inline IBipDriver* GetBipedMasterInterface(Modifier* skinmod, INode* node)
 {
   if(!skinmod)
     return 0;
 
-  IBipMaster* bipMaster = 0;
+  IBipDriver* bipMaster = 0;
   ISkin* skin = (ISkin*)skinmod->GetInterface(I_SKIN);
   if (skin)
   {
@@ -455,7 +458,7 @@ inline IBipMaster* GetBipedMasterInterface(Modifier* skinmod, INode* node)
       if (boneControl)
       {
         //Get the Biped master Interface from the controller
-        bipMaster = (IBipMaster*)boneControl->GetInterface(I_BIPMASTER);
+        bipMaster = (IBipDriver*)boneControl->GetInterface(I_BIPDRIVER);
       }
     }
   }
@@ -491,7 +494,7 @@ inline IBipMaster* GetBipedMasterInterface(Modifier* skinmod, INode* node)
                   if (boneControl)
                   {
                     //Get the Biped master Interface from the controller
-                    bipMaster = (IBipMaster*)boneControl->GetInterface(I_BIPMASTER);
+                    bipMaster = (IBipDriver*)boneControl->GetInterface(I_BIPDRIVER);
                   }
                 }
               }
@@ -507,7 +510,7 @@ inline IBipMaster* GetBipedMasterInterface(Modifier* skinmod, INode* node)
                 if (boneControl)
                 {
                   //Get the Biped master Interface from the controller
-                  bipMaster = (IBipMaster*)boneControl->GetInterface(I_BIPMASTER);
+                  bipMaster = (IBipDriver*)boneControl->GetInterface(I_BIPDRIVER);
                 }
               }
             }
@@ -525,7 +528,7 @@ inline IBipMaster* GetBipedMasterInterface(Modifier* skinmod, INode* node)
   return bipMaster;
 }
 
-inline void ReleaseBipedMasterInterface(Modifier* skinmod, INode* node, IBipMaster* bipMaster)
+inline void ReleaseBipedMasterInterface(Modifier* skinmod, INode* node, IBipDriver* bipMaster)
 {
   if(!skinmod || !bipMaster)
     return;
@@ -603,16 +606,16 @@ inline void ReleaseBipedMasterInterface(Modifier* skinmod, INode* node, IBipMast
 
   if (bipedControl)
   {
-    bipedControl->ReleaseInterface(I_BIPMASTER, bipMaster);
+    bipedControl->ReleaseInterface(I_BIPDRIVER, bipMaster);
   }
 }
 
-inline IBipMaster* GetBipedMasterInterface(IGameSkin* skin)
+inline IBipDriver* GetBipedMasterInterface(IGameSkin* skin)
 {
   if(!skin)
     return 0;
 
-  IBipMaster* bipMaster = 0;
+  IBipDriver* bipMaster = 0;
   for (int i = 0; (i < skin->GetTotalBoneCount()) && (bipMaster == 0); i++)
   {
     INode* bone = skin->GetBone(i, true);
@@ -624,7 +627,7 @@ inline IBipMaster* GetBipedMasterInterface(IGameSkin* skin)
     if (boneControl)
     {
       //Get the Biped master Interface from the controller
-      bipMaster = (IBipMaster*) boneControl->GetInterface(I_BIPMASTER);
+      bipMaster = (IBipDriver*) boneControl->GetInterface(I_BIPDRIVER);
     }
 
     while(bone->GetParentNode() != GetCOREInterface()->GetRootNode() && !bipMaster)
@@ -634,14 +637,14 @@ inline IBipMaster* GetBipedMasterInterface(IGameSkin* skin)
       if (pnodeControl)
       {
         //Get the Biped master Interface from the controller
-        bipMaster = (IBipMaster*) pnodeControl->GetInterface(I_BIPMASTER);
+        bipMaster = (IBipDriver*) pnodeControl->GetInterface(I_BIPDRIVER);
       }
     }
   }
   return bipMaster;
 }
 
-inline void ReleaseBipedMasterInterface(IGameSkin* skin, IBipMaster* bipMaster)
+inline void ReleaseBipedMasterInterface(IGameSkin* skin, IBipDriver* bipMaster)
 {
   if(!skin || !bipMaster)
     return;
@@ -668,11 +671,11 @@ inline void ReleaseBipedMasterInterface(IGameSkin* skin, IBipMaster* bipMaster)
 
   if (bipedControl)
   {
-    bipedControl->ReleaseInterface(I_BIPMASTER, bipMaster);
+    bipedControl->ReleaseInterface(I_BIPDRIVER, bipMaster);
   }
 }
 
-inline void SetBipedToPreviousMode(IBipMaster* bipMaster, DWORD previousMode)
+inline void SetBipedToPreviousMode(IBipDriver* bipMaster, DWORD previousMode)
 {
   if(!bipMaster)
     return;
@@ -681,7 +684,7 @@ inline void SetBipedToPreviousMode(IBipMaster* bipMaster, DWORD previousMode)
   bipMaster->BeginModes(previousMode, 0);
 }
 
-inline void SetBipedToBindPose(IBipMaster* bipMaster, DWORD& previousMode)
+inline void SetBipedToBindPose(IBipDriver* bipMaster, DWORD& previousMode)
 {
   if(!bipMaster)
     return;

@@ -21,6 +21,8 @@
 #include "OgrePixelCountLodStrategy.h"
 #include "IFrameTagManager.h"
 
+#include <OgreMesh.h>
+
 //TODO bounding on skeleton
 
 namespace EasyOgreExporter
@@ -67,6 +69,7 @@ namespace EasyOgreExporter
     if (mMesh)
     {
       numOfVertices = mMesh->getNumVerts();
+      EasyOgreExporterLog("Info: Number vertices found in this mesh : %d\n", numOfVertices);
 
       offsetTM = GetNodeOffsetMatrix(node, m_params.yUpAxis);
 
@@ -160,7 +163,8 @@ namespace EasyOgreExporter
         m_numTextureChannel++;
     }
     */
-    EasyOgreExporterLog("Info: Number of map channel (UV) found in this mesh : %i\n", m_numTextureChannel);
+    EasyOgreExporterLog("Info: Number faces found in this mesh : %d\n", numFaces);
+    EasyOgreExporterLog("Info: Number of map channel (UV) found in this mesh : %d\n", m_numTextureChannel);
 
     // prepare faces table
     m_faces.resize(numFaces);
@@ -462,9 +466,10 @@ namespace EasyOgreExporter
 
     // Construct mesh
     Ogre::MeshPtr pMesh;
+    
     try
     {
-      pMesh = Ogre::MeshManager::getSingleton().createManual(m_name.c_str(), Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+      pMesh = Ogre::MeshManager::getSingletonPtr()->createManual(m_name.c_str(), Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
     }
     catch (Ogre::Exception &e)
     {
@@ -698,8 +703,11 @@ namespace EasyOgreExporter
       if (*newDcl != *(m_Mesh->sharedVertexData->vertexDeclaration))
       {
         // Usages don't matter here since we're onlly exporting
-        // Ogre 14: BufferUsageList became private; use the overload without usage list
-        m_Mesh->sharedVertexData->reorganiseBuffers(newDcl);
+        Ogre::BufferUsageList bufferUsages;
+        for (size_t u = 0; u <= newDcl->getMaxSource(); ++u)
+          bufferUsages.push_back(Ogre::HardwareBuffer::HBU_STATIC_WRITE_ONLY);
+
+        m_Mesh->sharedVertexData->reorganiseBuffers(newDcl, bufferUsages);
       }
     }
 
@@ -723,21 +731,17 @@ namespace EasyOgreExporter
         if (*newDcl != *(sm->vertexData->vertexDeclaration))
         {
           // Usages don't matter here since we're onlly exporting
-          // Ogre 14: BufferUsageList became private; use the overload without usage list
-          sm->vertexData->reorganiseBuffers(newDcl);
+          Ogre::BufferUsageList bufferUsages;
+          for (size_t u = 0; u <= newDcl->getMaxSource(); ++u)
+            bufferUsages.push_back(Ogre::HardwareBuffer::HBU_STATIC_WRITE_ONLY);
+
+          sm->vertexData->reorganiseBuffers(newDcl, bufferUsages);
         }
       }
       subIdx++;
     }
 
     // Export the binary mesh
-#if OGRE_VERSION_MAJOR >= 14
-    // Ogre 14+ gates pre-1.8 mesh write formats behind this static flag (default off),
-    // which made "Ogre 1.7/1.4/1.0" targets fail with "Cannot find serializer implementation".
-    // 13.x and earlier register all versions unconditionally and lack this API.
-    // Must be enabled BEFORE constructing the serializer (its ctor builds the version table).
-    Ogre::MeshSerializer::enablePre1_8Formats(true);
-#endif
     Ogre::MeshSerializer serializer;
     std::string meshfile = makeOutputPath(m_params.outputDir, m_params.meshOutputDir, optimizeFileName(m_name), "mesh");
 
@@ -1050,7 +1054,7 @@ namespace EasyOgreExporter
               clip->GetGlobalBounds(&start, &stop);
               animRange.SetStart(start);
               animRange.SetEnd(stop);
-              EasyOgreExporterLog("Info : mixer clip found %s from %i to %i\n", clipName.c_str(), start, stop);
+              EasyOgreExporterLog("Info : mixer clip found %s from %d to %d\n", clipName.c_str(), start, stop);
 
               if (exportMorphAnimation(animRange, clipName))
                 useDefault = false;
@@ -1096,7 +1100,8 @@ namespace EasyOgreExporter
 
           Interval ianim(tv, te);
 #ifdef UNICODE
-          std::wstring name_w = frameTagMgr->GetNameByID(t);
+          WStr temp = frameTagMgr->GetNameByID(t);
+          std::wstring name_w = temp;
           std::string name_s;
           name_s.assign(name_w.begin(), name_w.end());
           exportMorphAnimation(ianim, name_s);
@@ -1352,14 +1357,7 @@ namespace EasyOgreExporter
       {
         EasyOgreExporterLog("Exporting Morph target: %s with %d vertices.\n", posename.c_str(), numMorphVertices);
 
-        size_t numPoints = pMorphChannel->mPoints.size();
-        std::vector<Point3> vmPoints;
-        vmPoints.reserve(numPoints);
-        for (size_t k = 0; k < numPoints; ++k)
-        {
-          vmPoints.push_back(pMorphChannel->mPoints[k]);
-        }
-
+        std::vector<Point3> vmPoints = pMorphChannel->Points();
         if (m_params.useSharedGeom)
         {
           // Create a new pose for the ogre mesh
@@ -1485,7 +1483,7 @@ namespace EasyOgreExporter
                 clip->GetGlobalBounds(&start, &stop);
                 animRange.SetStart(start);
                 animRange.SetEnd(stop);
-                EasyOgreExporterLog("Info : mixer clip found %s from %i to %i\n", clipName.c_str(), start, stop);
+                EasyOgreExporterLog("Info : mixer clip found %s from %d to %d\n", clipName.c_str(), start, stop);
 
                 if (exportPosesAnimation(animRange, clipName, validChan, poseIndexList, false))
                   useDefault = false;
@@ -1531,7 +1529,8 @@ namespace EasyOgreExporter
 
             Interval ianim(tv, te);
 #ifdef UNICODE
-            std::wstring name_w = frameTagMgr->GetNameByID(t);
+            WStr temp = frameTagMgr->GetNameByID(t);
+            std::wstring name_w = temp;
             std::string name_s;
             name_s.assign(name_w.begin(), name_w.end());
             exportPosesAnimation(ianim, name_s, validChan, poseIndexList, !m_params.resampleAnims);

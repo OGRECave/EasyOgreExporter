@@ -604,11 +604,12 @@ int	OgreSceneExporter::DoExport(const TCHAR* name, ExpInterface* pExpInterface, 
   
   int unitType = 0;
   float unitScale = 0;
-  GetSystemUnitInfo(&unitType, &unitScale); // Max 2022 SDK: GetMasterUnitInfo deprecated and dropped from core.lib
+  GetSystemUnitInfo(&unitType, &unitScale);
   params.lum = ConvertToMeter(unitType) * unitScale;
 
 #ifdef UNICODE
-  std::wstring plugConfDir_w = IPathConfigMgr::GetPathConfigMgr()->GetDir(APP_PLUGCFG_DIR);
+  WStr temp = IPathConfigMgr::GetPathConfigMgr()->GetDir(APP_PLUGCFG_DIR);
+  std::wstring plugConfDir_w = temp;
   std::string plugConfDir;
   plugConfDir.assign(plugConfDir_w.begin(),plugConfDir_w.end());
 #else
@@ -1032,7 +1033,7 @@ bool OgreExporter::exportScene()
   Ogre::LogManager::getSingleton().createLog("Ogre.log", true);
   Ogre::ResourceGroupManager rgm;
   Ogre::MeshManager meshMgr;
-  Ogre::SkeletonManager skelMgr;
+  Ogre::OldSkeletonManager skelMgr;
   Ogre::MaterialManager matMgr;
   Ogre::DefaultHardwareBufferManager hardwareBufMgr;
   Ogre::LodStrategyManager lodstrategymanager;  
@@ -1040,7 +1041,8 @@ bool OgreExporter::exportScene()
   m_params.currentRootJoints.clear();
 
 #ifdef UNICODE
-  std::wstring plugConfDir_w = IPathConfigMgr::GetPathConfigMgr()->GetDir(APP_PLUGCFG_DIR);
+  WStr temp = IPathConfigMgr::GetPathConfigMgr()->GetDir(APP_PLUGCFG_DIR);
+  std::wstring plugConfDir_w = temp;
   std::string plugConfDir;
   plugConfDir.assign(plugConfDir_w.begin(),plugConfDir_w.end());
 #else
@@ -1439,15 +1441,15 @@ bool OgreExporter::exportNode(IGameNode* pGameNode, TiXmlElement* parent)
 class EasyOgreExporterClassDesc:public ClassDesc2 
 {
   public:
-  int 			IsPublic() { return TRUE; }
-  void *			Create(BOOL loading = FALSE) { return new EasyOgreExporter::OgreSceneExporter(); }
-  const TCHAR *	ClassName() { return _T("OgreExporter"); }
-  const MCHAR*	NonLocalizedClassName() { return _T("OgreExporter"); } // pure virtual added in Max 2022 SDK; keep en-US name for MAXScript compat
-  SClass_ID		SuperClassID() { return SCENE_EXPORT_CLASS_ID; }
-  Class_ID		ClassID() { return Class_ID(0x6a042a9d, 0x75b54fc4); }
-  const TCHAR* 	Category() { return _T("OGRE"); }
-  const TCHAR*	InternalName() { return _T("OgreExporter"); }	
-  HINSTANCE		HInstance() { return hInstance; }				
+  int 			IsPublic() override { return TRUE; }
+  void *			Create(BOOL loading = FALSE) override { return new EasyOgreExporter::OgreSceneExporter(); }
+  const TCHAR *	ClassName() override { return _T("EasyOgreExporter"); }
+  SClass_ID		SuperClassID() override { return SCENE_EXPORT_CLASS_ID; }
+  Class_ID		ClassID() override { return Class_ID(0x6a042a9d, 0x75b54fc4); }
+  const TCHAR* Category() override { return _T("Exporters"); }
+  const TCHAR*	InternalName() override { return _T("EasyOgreExporter"); }
+  HINSTANCE		HInstance() override { return hInstance; }
+  const MCHAR* NonLocalizedClassName() { return _T("EasyOgreExporter"); }
 };
 static EasyOgreExporterClassDesc EasyOgreExporterDesc;
 ClassDesc2* GetEasyOgreExporterDesc() { return &EasyOgreExporterDesc; }
