@@ -112,6 +112,10 @@ namespace EasyOgreExporter
     bool m_hasSpecularMap;
     bool m_hasReflectionMap;
     bool m_hasBumpMap;
+    bool m_hasRoughnesspMap;
+    bool m_hasMetalnessMap;
+    bool m_hasOcclusionMap;
+    bool m_hasIlluminationMap;
 		bool m_AmbIsVertColor;
     bool m_DiffIsVertColor;
 
@@ -142,10 +146,12 @@ namespace EasyOgreExporter
 
     std::string getShaderName(ExShader::ShaderType type, std::string prefix);
   private:
-    void loadManualTexture(IGameProperty* prop, int type, float amount);
+    bool loadManualTexture(IGameProperty* prop, int type, float amount);
     void loadTextureUV(IGameTextureMap* pGameTexture, Texture &tex);
     void loadArchitectureMaterial(IGameMaterial* pGameMaterial);
     void loadArchAndDesignMaterial(IGameMaterial* pGameMaterial);
+    void loadGltfMaterial(IGameMaterial* pGameMaterial);
+    void loadPhysicalMaterial(IGameMaterial* pGameMaterial);
     void loadStandardMaterial(IGameMaterial* pGameMaterial);
     void writeMaterialTechnique(std::ofstream &outMaterial, int lod, ExShader* vsAmbShader, ExShader* fpAmbShader, ExShader* vsLightShader, ExShader* fpLightShader);
     void writeMaterialPass(std::ofstream &outMaterial, int lod, ExShader* vsShader, ExShader* fpShader, ExShader::ShaderPass pass);

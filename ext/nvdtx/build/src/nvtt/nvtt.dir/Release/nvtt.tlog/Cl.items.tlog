@@ -1,0 +1,12 @@
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\nvtt.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\nvtt.obj
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\Compressor.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\Compressor.obj
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\nvtt_wrapper.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\nvtt_wrapper.obj
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressDXT.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\CompressDXT.obj
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressRGB.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\CompressRGB.obj
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\QuickCompressDXT.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\QuickCompressDXT.obj
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\OptimalCompressDXT.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\OptimalCompressDXT.obj
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\CompressionOptions.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\CompressionOptions.obj
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\InputOptions.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\InputOptions.obj
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\OutputOptions.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\OutputOptions.obj
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaUtils.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\CudaUtils.obj
+E:\MyProjects\EasyOgreExporter\ext\nvdtx\src\nvtt\cuda\CudaCompressDXT.cpp;E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\src\nvtt\nvtt.dir\Release\CudaCompressDXT.obj

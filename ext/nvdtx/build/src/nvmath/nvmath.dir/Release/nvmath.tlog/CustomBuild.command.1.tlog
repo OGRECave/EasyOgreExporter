@@ -1,0 +1,10 @@
+^E:\MYPROJECTS\EASYOGREEXPORTER\EXT\NVDTX\SRC\NVMATH\CMAKELISTS.TXT
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SE:/MyProjects/EasyOgreExporter/ext/nvdtx -BE:/MyProjects/EasyOgreExporter/ext/nvdtx/build --check-stamp-file E:/MyProjects/EasyOgreExporter/ext/nvdtx/build/src/nvmath/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

@@ -1,0 +1,29 @@
+# CMake generation dependency list for this directory.
+C:/Program Files/CMake/share/cmake-3.31/Modules/CMakePushCheckState.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/CheckCSourceCompiles.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/CheckCXXSymbolExists.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/CheckIncludeFile.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/CheckIncludeFiles.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/CheckLibraryExists.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/CheckSymbolExists.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/FindJPEG.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/FindOpenGL.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/FindPNG.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/FindPackageHandleStandardArgs.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/FindPackageMessage.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/FindQt4.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/FindTIFF.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/FindThreads.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/FindZLIB.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/Internal/CheckSourceCompiles.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/MacroAddFileDependencies.cmake
+C:/Program Files/CMake/share/cmake-3.31/Modules/SelectLibraryConfigurations.cmake
+E:/MyProjects/EasyOgreExporter/ext/nvdtx/cmake/FindCUDA.cmake
+E:/MyProjects/EasyOgreExporter/ext/nvdtx/cmake/FindCg.cmake
+E:/MyProjects/EasyOgreExporter/ext/nvdtx/cmake/FindDirectX.cmake
+E:/MyProjects/EasyOgreExporter/ext/nvdtx/cmake/FindGLEW.cmake
+E:/MyProjects/EasyOgreExporter/ext/nvdtx/cmake/FindGLUT.cmake
+E:/MyProjects/EasyOgreExporter/ext/nvdtx/cmake/FindMaya.cmake
+E:/MyProjects/EasyOgreExporter/ext/nvdtx/cmake/FindOpenEXR.cmake
+E:/MyProjects/EasyOgreExporter/ext/nvdtx/src/CMakeLists.txt
+E:/MyProjects/EasyOgreExporter/ext/nvdtx/src/nvconfig.h.in

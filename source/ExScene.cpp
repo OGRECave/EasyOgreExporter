@@ -352,7 +352,7 @@ namespace EasyOgreExporter
                 clip->GetGlobalBounds(&start, &stop);
                 animRange.SetStart(start);
                 animRange.SetEnd(stop);
-                EasyOgreExporterLog("Info : mixer clip found %s from %i to %i\n", clipName.c_str(), start, stop);
+                EasyOgreExporterLog("Info : mixer clip found %s from %d to %d\n", clipName.c_str(), start, stop);
                 
                 if(exportNodeAnimation(pAnimsElement, pGameNode, animRange, clipName, mParams.resampleAnims, type))
                   useDefault = false;
@@ -398,7 +398,8 @@ namespace EasyOgreExporter
 
             Interval ianim(tv, te);
 #ifdef UNICODE
-			std::wstring name_w = frameTagMgr->GetNameByID(t);
+      WStr temp = frameTagMgr->GetNameByID(t);
+      std::wstring name_w = temp;
 			std::string name_s;
 			name_s.assign(name_w.begin(), name_w.end());
             exportNodeAnimation(pAnimsElement, pGameNode, ianim, std::string(name_s), mParams.resampleAnims, type);

@@ -7,12 +7,12 @@
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
 AppId={{7EA7B4BC-CE4C-4DC8-95AB-AAACC58FB34C}
 AppName=Easy Ogre Exporter
-AppVersion=Easy Ogre Exporter 3.2.3
-AppPublisher=Bastien Bourineau
+AppVersion=Easy Ogre Exporter 3.2.5
+AppPublisher=Bastien Bourineau(andyhebear)
 AppPublisherURL=http://www.openspace3d.com
 AppSupportURL=http://www.openspace3d.com
 AppUpdatesURL=http://www.openspace3d.com
-DefaultDirName={pf}\EOEMax
+DefaultDirName={commonpf}\EOEMax
 OutputDir=release
 OutputBaseFilename=EOEMax
 SetupIconFile=
@@ -20,23 +20,25 @@ Compression=lzma
 SolidCompression=true
 UninstallDisplayIcon=
 InternalCompressLevel=max
-VersionInfoVersion=3.2.3
-VersionInfoCompany=Bastien Bourineau
+VersionInfoVersion=3.2.5
+VersionInfoCompany=Bastien Bourineau(https://github.com/andyhebear/EasyOgreExporter)
 VersionInfoDescription=Easy Ogre Exporter
-VersionInfoCopyright=Bastien Bourineau 2019
-MinVersion=0,5.01.2600sp2
-AppCopyright=Bastien Bourineau 2021
+VersionInfoCopyright=RainsSoft(andyhebear) 2027
+; Inno Setup 6.x requires >= 6.1 (Vista/XP no longer supported)
+MinVersion=6.1sp1
+AppCopyright=Bastien Bourineau 2022(andyhebear 2027)
 DisableProgramGroupPage=yes
 UsePreviousAppDir=false
 DisableDirPage=yes
-AppVerName=Easy Ogre Exporter 3.2.3
+AppVerName=Easy Ogre Exporter 3.2.5
 FlatComponentsList=False
-SignTool=i-maginer
+; SignTool disabled for local builds: 'i-maginer' exists only in the original author's Inno IDE
+;SignTool=i-maginer
 ;sign setup i-maginer "C:\Program Files (x86)\Windows Kits\8.1\bin\x86\signtool" sign /a /t http://timestamp.digicert.com $f
 
 [Languages]
 Name: english; MessagesFile: compiler:Default.isl
-Name: french; MessagesFile: compiler:Languages\French.isl
+Name: simplechinese; MessagesFile: compiler:Languages\ChineseSimplified.isl
 
 [Tasks]
 
@@ -46,33 +48,43 @@ Source: "redist\vc2010\*"; DestDir: "{tmp}\vc2010"; Flags: ignoreversion
 Source: "redist\vc2012\*"; DestDir: "{tmp}\vc2012"; Flags: ignoreversion
 Source: "redist\vc2015\*"; DestDir: "{tmp}\vc2015"; Flags: ignoreversion
 Source: "redist\vc2017\*"; DestDir: "{tmp}\vc2017"; Flags: ignoreversion
-Source: "..\output\Win32\vs12\Release Max 2011\EasyOgreExporter.dle"; DestDir: "{%3DSMAX_2011_PATH}\plugins"; Flags: ignoreversion replacesameversion; Components: Max2011x32
-Source: "..\output\Win32\vs12\Release Max 2012\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x32_2012}\plugins"; Flags: ignoreversion replacesameversion; Components: Max2012x32
-Source: "..\output\Win32\vs12\Release Max 2013\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x32_2013}\plugins"; Flags: ignoreversion replacesameversion; Components: Max2013x32
-Source: "..\output\x64\vs12\Release Max 2011\EasyOgreExporter.dle"; DestDir: "{%3DSMAX_2011x64_PATH}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: Max2011x64
-Source: "..\output\x64\vs12\Release Max 2012\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2012}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: Max2012x64
-Source: "..\output\x64\vs12\Release Max 2013\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2013}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: Max2013x64
-Source: "..\output\x64\vs12\Release Max 2014\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2014}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: Max2014x64
-Source: "..\output\x64\vs12\Release Max 2015\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2015}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: Max2015x64
-Source: "..\output\x64\vs12\Release Max 2016\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2016}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: Max2016x64
-Source: "..\output\x64\vs12\Release Max 2017\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2017}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: Max2017x64
-Source: "..\output\x64\vs12\Release Max 2018\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2018}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: Max2018x64
-Source: "..\output\x64\vs12\Release Max 2019\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2019}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: Max2019x64  
-Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2020}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: Max2020x64 
-Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2021}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: Max2021x64
+Source: "..\output\Win32\vs12\Release Max 2011\EasyOgreExporter.dle"; DestDir: "{%3DSMAX_2011_PATH}\plugins"; Flags: ignoreversion; Components: Max2011x32
+Source: "..\output\Win32\vs12\Release Max 2012\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x32_2012}\plugins"; Flags: ignoreversion; Components: Max2012x32
+Source: "..\output\Win32\vs12\Release Max 2013\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x32_2013}\plugins"; Flags: ignoreversion; Components: Max2013x32
+Source: "..\output\x64\vs12\Release Max 2011\EasyOgreExporter.dle"; DestDir: "{%3DSMAX_2011x64_PATH}\plugins"; Flags: ignoreversion 64bit; Components: Max2011x64
+Source: "..\output\x64\vs12\Release Max 2012\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2012}\plugins"; Flags: ignoreversion 64bit; Components: Max2012x64
+Source: "..\output\x64\vs12\Release Max 2013\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2013}\plugins"; Flags: ignoreversion 64bit; Components: Max2013x64
+Source: "..\output\x64\vs12\Release Max 2014\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2014}\plugins"; Flags: ignoreversion 64bit; Components: Max2014x64
+Source: "..\output\x64\vs12\Release Max 2015\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2015}\plugins"; Flags: ignoreversion 64bit; Components: Max2015x64
+Source: "..\output\x64\vs12\Release Max 2016\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2016}\plugins"; Flags: ignoreversion 64bit; Components: Max2016x64
+Source: "..\output\x64\vs12\Release Max 2017\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2017}\plugins"; Flags: ignoreversion 64bit; Components: Max2017x64
+Source: "..\output\x64\vs12\Release Max 2018\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2018}\plugins"; Flags: ignoreversion 64bit; Components: Max2018x64
+Source: "..\output\x64\vs12\Release Max 2019\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2019}\plugins"; Flags: ignoreversion 64bit; Components: Max2019x64  
+Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2020}\plugins"; Flags: ignoreversion 64bit; Components: Max2020x64 
+Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2021}\plugins"; Flags: ignoreversion 64bit; Components: Max2021x64
+; Max 2022 uses the native vs15 build (Ogre 13.6.5 dynamic runtime: the 2 DLLs below must sit next to the .dle). See the user guide in docs\ (section 6)
+Source: "..\output\x64\vs12\Release Max 2022\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: Max2022x64
+Source: "..\output\x64\vs12\Release Max 2022\OgreMain.dll"; DestDir: "{%ADSK_3DSMAX_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: Max2022x64
+Source: "..\output\x64\vs12\Release Max 2022\OgreMeshLodGenerator.dll"; DestDir: "{%ADSK_3DSMAX_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: Max2022x64
+; Max 2025 build has Ogre linked statically (single file, no runtime DLLs)
+Source: "..\output\x64\vs12\Release Max 2025\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2025}\plugins"; Flags: ignoreversion 64bit; Components: Max2025x64
 
-Source: "..\output\Win32\vs12\Release Max 2012\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x32_2012}\plugins"; Flags: ignoreversion replacesameversion; Components: MaxDes2012x32
-Source: "..\output\Win32\vs12\Release Max 2013\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x32_2013}\plugins"; Flags: ignoreversion replacesameversion; Components: MaxDes2013x32
-Source: "..\output\x64\vs12\Release Max 2012\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2012}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: MaxDes2012x64
-Source: "..\output\x64\vs12\Release Max 2013\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2013}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: MaxDes2013x64
-Source: "..\output\x64\vs12\Release Max 2014\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2014}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: MaxDes2014x64
-Source: "..\output\x64\vs12\Release Max 2015\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2015}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: MaxDes2015x64
-Source: "..\output\x64\vs12\Release Max 2016\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2016}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: MaxDes2016x64
-Source: "..\output\x64\vs12\Release Max 2017\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2017}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: MaxDes2017x64
-Source: "..\output\x64\vs12\Release Max 2018\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2018}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: MaxDes2018x64
-Source: "..\output\x64\vs12\Release Max 2019\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2019}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: MaxDes2019x64
-Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2020}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: MaxDes2020x64
-Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2021}\plugins"; Flags: ignoreversion 64bit replacesameversion; Components: MaxDes2021x64
+Source: "..\output\Win32\vs12\Release Max 2012\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x32_2012}\plugins"; Flags: ignoreversion; Components: MaxDes2012x32
+Source: "..\output\Win32\vs12\Release Max 2013\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x32_2013}\plugins"; Flags: ignoreversion; Components: MaxDes2013x32
+Source: "..\output\x64\vs12\Release Max 2012\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2012}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2012x64
+Source: "..\output\x64\vs12\Release Max 2013\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2013}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2013x64
+Source: "..\output\x64\vs12\Release Max 2014\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2014}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2014x64
+Source: "..\output\x64\vs12\Release Max 2015\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2015}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2015x64
+Source: "..\output\x64\vs12\Release Max 2016\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2016}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2016x64
+Source: "..\output\x64\vs12\Release Max 2017\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2017}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2017x64
+Source: "..\output\x64\vs12\Release Max 2018\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2018}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2018x64
+Source: "..\output\x64\vs12\Release Max 2019\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2019}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2019x64
+Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2020}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2020x64
+Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2021}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2021x64
+Source: "..\output\x64\vs12\Release Max 2022\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2022x64
+Source: "..\output\x64\vs12\Release Max 2022\OgreMain.dll"; DestDir: "{%ADSK_MAXDES_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2022x64
+Source: "..\output\x64\vs12\Release Max 2022\OgreMeshLodGenerator.dll"; DestDir: "{%ADSK_MAXDES_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2022x64
+Source: "..\output\x64\vs12\Release Max 2025\EasyOgreExporter.dle"; DestDir: "{%ADSK_MAXDES_x64_2025}\plugins"; Flags: ignoreversion 64bit; Components: MaxDes2025x64
 
 [Icons]
 
@@ -101,6 +113,8 @@ Name: "Max2018x64"; Description: "Install for 3dsMax 2018 64bit"; Types: custom 
 Name: "Max2019x64"; Description: "Install for 3dsMax 2019 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_3DSMAX_x64_2019}'), True);
 Name: "Max2020x64"; Description: "Install for 3dsMax 2020 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_3DSMAX_x64_2020}'), True); 
 Name: "Max2021x64"; Description: "Install for 3dsMax 2021 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_3DSMAX_x64_2021}'), True);
+Name: "Max2022x64"; Description: "Install for 3dsMax 2022 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_3DSMAX_x64_2022}'), True);
+Name: "Max2025x64"; Description: "Install for 3dsMax 2025 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_3DSMAX_x64_2025}'), True);
 
 Name: "MaxDes2012x32"; Description: "Install for 3dsMax Design 2012 32bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x32_2012}'), False);
 Name: "MaxDes2012x64"; Description: "Install for 3dsMax Design 2012 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x64_2012}'), True);
@@ -114,6 +128,8 @@ Name: "MaxDes2018x64"; Description: "Install for 3dsMax Design 2018 64bit"; Type
 Name: "MaxDes2019x64"; Description: "Install for 3dsMax Design 2019 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x64_2019}'), True);
 Name: "MaxDes2020x64"; Description: "Install for 3dsMax Design 2020 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x64_2020}'), True);  
 Name: "MaxDes2021x64"; Description: "Install for 3dsMax Design 2021 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x64_2021}'), True);
+Name: "MaxDes2022x64"; Description: "Install for 3dsMax Design 2022 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x64_2022}'), True);
+Name: "MaxDes2025x64"; Description: "Install for 3dsMax Design 2025 64bit"; Types: custom full compact; Check: dirCheck(ExpandConstant('{%ADSK_MAXDES_x64_2025}'), True);
 [Code]
 
 function dirCheck(DirName: String; w64 : Boolean): Boolean;

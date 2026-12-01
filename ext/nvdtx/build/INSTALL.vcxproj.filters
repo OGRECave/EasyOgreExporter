@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="E:\MyProjects\EasyOgreExporter\ext\nvdtx\build\CMakeFiles\fde75e0383e61de3411b2e7964a776b2\INSTALL_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{526DEE66-ABF9-3AFB-B93C-0E4F520519BD}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -92,7 +92,7 @@ namespace EasyOgreExporter
     {
       INode* nbone = m_pGameSkin->GetBone(i, true);
       Control* nodeControl = nbone->GetTMController();
-      if ((nodeControl->ClassID() == BIPSLAVE_CONTROL_CLASS_ID) || (nodeControl->ClassID() == BIPBODY_CONTROL_CLASS_ID))
+      if ((nodeControl->ClassID() == BIPDRIVEN_CONTROL_CLASS_ID) || (nodeControl->ClassID() == BIPBODY_CONTROL_CLASS_ID))
       {
         m_isBiped = true;
       }
@@ -102,7 +102,7 @@ namespace EasyOgreExporter
         {
           nbone = nbone->GetParentNode();
           Control* pnodeControl = nbone->GetTMController();
-          if ((pnodeControl->ClassID() == BIPSLAVE_CONTROL_CLASS_ID) || (pnodeControl->ClassID() == BIPBODY_CONTROL_CLASS_ID))
+          if ((pnodeControl->ClassID() == BIPDRIVEN_CONTROL_CLASS_ID) || (pnodeControl->ClassID() == BIPBODY_CONTROL_CLASS_ID))
           {
             m_isBiped = true;
           }
@@ -473,7 +473,7 @@ namespace EasyOgreExporter
 
     //load clips from mixer
     IMixer* mixer = 0;
-    IBipMaster* bipMaster = GetBipedMasterInterface(m_pGameSkin);
+    IBipDriver* bipMaster = GetBipedMasterInterface(m_pGameSkin);
     if(bipMaster)
       mixer = bipMaster->GetMixer();
 
@@ -526,7 +526,7 @@ namespace EasyOgreExporter
               #endif
 
               clip->GetGlobalBounds(&start, &stop);
-              EasyOgreExporterLog("Info : mixer clip found %s from %i to %i\n", clipName.c_str(), start, stop);
+              EasyOgreExporterLog("Info : mixer clip found %s from %d to %d\n", clipName.c_str(), start, stop);
               
               if(loadClip(clipName, start, stop, GetTicksPerFrame()))
                 useDefault = false;
@@ -578,8 +578,9 @@ namespace EasyOgreExporter
 
           Interval ianim(tv, te);
 #ifdef UNICODE
-		  std::wstring name_w = frameTagMgr->GetNameByID(t);
-		  std::string name_s;
+      WStr temp = frameTagMgr->GetNameByID(t);
+      std::wstring name_w = temp;
+      std::string name_s;
 		  name_s.assign(name_w.begin(),name_w.end());
           loadClip(std::string(name_s), ianim.Start(), ianim.End(), GetTicksPerFrame());
 #else
@@ -750,7 +751,8 @@ namespace EasyOgreExporter
 	bool ExSkeleton::writeOgreBinary()
 	{
 		// Construct skeleton
-		Ogre::SkeletonPtr pSkeleton = Ogre::OldSkeletonManager::getSingleton().create(m_name.c_str(), Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+		// Ogre 1.x - 13: the Old* skeleton classes were removed in 13, the modern names exist in every supported version.
+		Ogre::SkeletonPtr pSkeleton = Ogre::SkeletonManager::getSingleton().create(m_name.c_str(), Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
 		
     // Create skeleton bones
 		if (!createOgreBones(pSkeleton))
@@ -812,7 +814,7 @@ namespace EasyOgreExporter
        //m_converter->addExportedRootBone(j);
 
 			  // Create a new bone
-			  Ogre::OldBone* pBone = pSkeleton->createBone(m_joints[i].name.c_str(), m_joints[i].id);
+			  Ogre::Bone* pBone = pSkeleton->createBone(m_joints[i].name.c_str(), m_joints[i].id);
 
 			  // Set bone position (relative to it's parent)
         pBone->setPosition(j.trans.x, j.trans.y, j.trans.z);
@@ -833,8 +835,8 @@ namespace EasyOgreExporter
 			if (parentIdx >= 0)
 			{
 				// Get current joint from skeleton
-        Ogre::OldBone* pParent = 0;
-        Ogre::OldBone* pBone = 0;
+        Ogre::Bone* pParent = 0;
+        Ogre::Bone* pBone = 0;
         try
         {
           pParent = pSkeleton->getBone(m_joints[parentIdx].id);
@@ -869,11 +871,11 @@ namespace EasyOgreExporter
 				ExTrack* t = &m_animations[i].m_tracks[j];
 				
         // Create a new track
-        Ogre::OldBone* oBone = pSkeleton->getBone(t->m_bone.c_str());
+        Ogre::Bone* oBone = pSkeleton->getBone(t->m_bone.c_str());
         if (!oBone)
           continue;
 
-				Ogre::OldNodeAnimationTrack* pTrack = pAnimation->createOldNodeTrack(j,	oBone);
+				Ogre::NodeAnimationTrack* pTrack = pAnimation->createNodeTrack(j,	oBone);
 
 				// Create keyframes for current track
 				for (size_t k = 0; k < t->m_skeletonKeyframes.size(); k++)

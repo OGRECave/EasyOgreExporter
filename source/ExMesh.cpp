@@ -21,6 +21,8 @@
 #include "OgrePixelCountLodStrategy.h"
 #include "IFrameTagManager.h"
 
+#include <OgreMesh.h>
+
 //TODO bounding on skeleton
 
 namespace EasyOgreExporter
@@ -67,6 +69,7 @@ namespace EasyOgreExporter
     if (mMesh)
     {
       numOfVertices = mMesh->getNumVerts();
+      EasyOgreExporterLog("Info: Number vertices found in this mesh : %d\n", numOfVertices);
 
       offsetTM = GetNodeOffsetMatrix(node, m_params.yUpAxis);
 
@@ -160,7 +163,8 @@ namespace EasyOgreExporter
         m_numTextureChannel++;
     }
     */
-    EasyOgreExporterLog("Info: Number of map channel (UV) found in this mesh : %i\n", m_numTextureChannel);
+    EasyOgreExporterLog("Info: Number faces found in this mesh : %d\n", numFaces);
+    EasyOgreExporterLog("Info: Number of map channel (UV) found in this mesh : %d\n", m_numTextureChannel);
 
     // prepare faces table
     m_faces.resize(numFaces);
@@ -462,9 +466,10 @@ namespace EasyOgreExporter
 
     // Construct mesh
     Ogre::MeshPtr pMesh;
+    
     try
     {
-      pMesh = Ogre::MeshManager::getSingleton().createManual(m_name.c_str(), Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+      pMesh = Ogre::MeshManager::getSingletonPtr()->createManual(m_name.c_str(), Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
     }
     catch (Ogre::Exception &e)
     {
@@ -1049,7 +1054,7 @@ namespace EasyOgreExporter
               clip->GetGlobalBounds(&start, &stop);
               animRange.SetStart(start);
               animRange.SetEnd(stop);
-              EasyOgreExporterLog("Info : mixer clip found %s from %i to %i\n", clipName.c_str(), start, stop);
+              EasyOgreExporterLog("Info : mixer clip found %s from %d to %d\n", clipName.c_str(), start, stop);
 
               if (exportMorphAnimation(animRange, clipName))
                 useDefault = false;
@@ -1095,7 +1100,8 @@ namespace EasyOgreExporter
 
           Interval ianim(tv, te);
 #ifdef UNICODE
-          std::wstring name_w = frameTagMgr->GetNameByID(t);
+          WStr temp = frameTagMgr->GetNameByID(t);
+          std::wstring name_w = temp;
           std::string name_s;
           name_s.assign(name_w.begin(), name_w.end());
           exportMorphAnimation(ianim, name_s);
@@ -1351,14 +1357,12 @@ namespace EasyOgreExporter
       {
         EasyOgreExporterLog("Exporting Morph target: %s with %d vertices.\n", posename.c_str(), numMorphVertices);
 
-        size_t numPoints = pMorphChannel->mPoints.size();
-        std::vector<Point3> vmPoints;
-        vmPoints.reserve(numPoints);
-        for (size_t k = 0; k < numPoints; ++k)
-        {
-          vmPoints.push_back(pMorphChannel->mPoints[k]);
-        }
-
+#if defined(MAX_VERSION_MAJOR) && MAX_VERSION_MAJOR >= 24
+        // Max 2022 SDK: morphChannel::Points() is gone, mPoints is the public std::vector<Point3>
+        std::vector<Point3> vmPoints = pMorphChannel->mPoints;
+#else
+        std::vector<Point3> vmPoints = pMorphChannel->Points();
+#endif
         if (m_params.useSharedGeom)
         {
           // Create a new pose for the ogre mesh
@@ -1484,7 +1488,7 @@ namespace EasyOgreExporter
                 clip->GetGlobalBounds(&start, &stop);
                 animRange.SetStart(start);
                 animRange.SetEnd(stop);
-                EasyOgreExporterLog("Info : mixer clip found %s from %i to %i\n", clipName.c_str(), start, stop);
+                EasyOgreExporterLog("Info : mixer clip found %s from %d to %d\n", clipName.c_str(), start, stop);
 
                 if (exportPosesAnimation(animRange, clipName, validChan, poseIndexList, false))
                   useDefault = false;
@@ -1530,7 +1534,8 @@ namespace EasyOgreExporter
 
             Interval ianim(tv, te);
 #ifdef UNICODE
-            std::wstring name_w = frameTagMgr->GetNameByID(t);
+            WStr temp = frameTagMgr->GetNameByID(t);
+            std::wstring name_w = temp;
             std::string name_s;
             name_s.assign(name_w.begin(), name_w.end());
             exportPosesAnimation(ianim, name_s, validChan, poseIndexList, !m_params.resampleAnims);

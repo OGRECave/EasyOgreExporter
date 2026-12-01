@@ -134,6 +134,10 @@ namespace EasyOgreExporter
 		m_hasSpecularMap = false;
 		m_hasReflectionMap = false;
 		m_hasBumpMap = false;
+		m_hasRoughnesspMap = false;
+    m_hasMetalnessMap = false;
+    m_hasOcclusionMap = false;
+    m_hasIlluminationMap = false;
     m_AmbIsVertColor = false;
     m_DiffIsVertColor = false;
 
@@ -567,13 +571,19 @@ namespace EasyOgreExporter
 		}
 	}
 
-	void ExMaterial::loadManualTexture(IGameProperty* prop, int type, float amount)
+	bool ExMaterial::loadManualTexture(IGameProperty* prop, int type, float amount)
 	{
-		if(prop)
+		if(!prop)
+      return false;
+		else
 		{
-			if (prop->IsParamBlock())
+			if (!prop->IsParamBlock())
+				return false;
+      else
 			{
-				if (prop->IsPBlock2())
+				if (!prop->IsPBlock2())
+					return false;
+        else
 				{
 #ifdef PRE_MAX_2012
 					int index = prop->GetParamBlockIndex();
@@ -586,7 +596,9 @@ namespace EasyOgreExporter
 					IParamBlock2* pBlock = prop->GetMaxParamBlock2();
 					ParamID id = pBlock->IndextoID(index);
 					Texmap* pTexmap = pBlock->GetTexmap(id);
-					if (pTexmap)
+					if (pTexmap == NULL)
+						return false;
+          else
 					{
 						MSTR className;
 						pTexmap->GetClassName(className);
@@ -677,11 +689,243 @@ namespace EasyOgreExporter
 							loadTextureUV(pGameTexture, tex);
 
 							m_textures.push_back(tex);
+							return true;
 						}
+						else if (!strcmp(pName, "Normal Bump"))	//normal map
+						{
+							IGameTextureMap* pGameTexture = GetIGameInterface()->GetIGameTextureMap(pTexmap);
+							IPropertyContainer* pCont = pGameTexture->GetIPropertyContainer();
+							IGameProperty* pNormalMap = (pCont) ? pCont->QueryProperty(_T("normal_map")) : 0;
+							if (pNormalMap)
+							{
+								return loadManualTexture(pNormalMap, type, amount);
+							}
+						}
+            else
+							return false;
 					}
 				}
 			}
 		}
+	}
+
+	void ExMaterial::loadPhysicalMaterial(IGameMaterial* pGameMaterial)
+	{
+		IPropertyContainer* pCont = pGameMaterial->GetIPropertyContainer();
+
+		Point4 transColor;
+		IGameProperty* pTransColor = pCont->QueryProperty(_T("trans_color"));
+		if (pTransColor)
+		{
+			pTransColor->GetPropertyValue(transColor);
+		}
+
+		IGameProperty* pOpacity = pCont->QueryProperty(_T("transparency"));
+		if (pOpacity)
+		{
+			pOpacity->GetPropertyValue(m_opacity);
+			m_opacity = 1.0f - (m_opacity * ((transColor.x + transColor.y + transColor.z) / 3.0f));
+			if (m_opacity < 1.0f)
+				m_isTransparent = true;
+		}
+
+		float glossiness = 0.0f;
+		IGameProperty* pShininess = pCont->QueryProperty(_T("refl_weight"));
+		if (pShininess)
+		{
+			pShininess->GetPropertyValue(glossiness);
+			m_shininess = 255.0f * glossiness;
+		}
+
+		Point4 luminanceColor;
+		IGameProperty* pLuminanceColor = pCont->QueryProperty(_T("emit_color"));
+		if (pLuminanceColor)
+		{
+			pLuminanceColor->GetPropertyValue(luminanceColor);
+		}
+
+		float luminance = 0.0f;
+		IGameProperty* pLuminance = pCont->QueryProperty(_T("emission"));
+		if (pLuminance)
+		{
+			pLuminance->GetPropertyValue(luminance);
+			m_emissive.x = luminanceColor.x * luminance;
+			m_emissive.y = luminanceColor.y * luminance;
+			m_emissive.z = luminanceColor.z * luminance;
+			m_emissive.w = m_opacity;
+		}
+
+		IGameProperty* pDiffuse = pCont->QueryProperty(_T("base_color"));
+		if (pDiffuse)
+		{
+			Point4 diffuse;
+			pDiffuse->GetPropertyValue(diffuse);
+			m_diffuse.x = diffuse.x;
+			m_diffuse.y = diffuse.y;
+			m_diffuse.z = diffuse.z;
+			m_diffuse.w = m_opacity;
+
+			m_ambient.x = diffuse.x;
+			m_ambient.y = diffuse.y;
+			m_ambient.z = diffuse.z;
+			m_ambient.w = m_opacity;
+		}
+
+		IGameProperty* pSpecular = pCont->QueryProperty(_T("refl_color"));
+		if (pSpecular)
+		{
+			Point4 specular;
+			pSpecular->GetPropertyValue(specular);
+			m_specular.x = specular.x;
+			m_specular.y = specular.y;
+			m_specular.z = specular.z;
+			m_specular.w = 1.0;
+		}
+
+		IGameProperty* pDiffuseMap = pCont->QueryProperty(_T("base_color_map"));
+		m_hasDiffuseMap = loadManualTexture(pDiffuseMap, ID_DI, 1.0);
+
+		IGameProperty* pBumpMap = pCont->QueryProperty(_T("bump_map"));
+		m_hasBumpMap = loadManualTexture(pBumpMap, ID_BU, 1.0);
+
+		IGameProperty* pIllMap = pCont->QueryProperty(_T("emit_color_map"));
+		m_hasIlluminationMap = loadManualTexture(pIllMap, ID_SI, 1.0);
+
+		IGameProperty* pRoughnessMap = pCont->QueryProperty(_T("roughness_map"));
+		m_hasRoughnesspMap = loadManualTexture(pRoughnessMap, ID_SH, 1.0);
+
+		IGameProperty* pMetalnessMap = pCont->QueryProperty(_T("metalness_map"));
+		m_hasMetalnessMap = loadManualTexture(pMetalnessMap, ID_RR, 1.0); // ID_RR used here to export texture file but do not apply
+
+		IGameProperty* pAmbientOcclusionMap = pCont->QueryProperty(_T("ambientOcclusionMap"));
+		m_hasOcclusionMap = loadManualTexture(pAmbientOcclusionMap, ID_RR, 1.0); // ID_RR used here to export texture file but do not apply
+	}
+
+	void ExMaterial::loadGltfMaterial(IGameMaterial* pGameMaterial)
+	{
+		IPropertyContainer* pCont = pGameMaterial->GetIPropertyContainer();
+
+		int twoSided = 0;
+		IGameProperty* pTwoSided = pCont->QueryProperty(_T("DoubleSided"));
+		if (pTwoSided)
+		{
+			pTwoSided->GetPropertyValue(twoSided);
+			m_isTwoSided = twoSided ? true : false;
+		}
+
+		int amode = 0;
+		IGameProperty* pAlphaMode = pCont->QueryProperty(_T("alphaMode"));
+		if (pAlphaMode)
+		{
+			pAlphaMode->GetPropertyValue(amode);
+			//EasyOgreExporterLog("alphaMode is %d\n", amode);
+      m_isTransparent = (amode > 1) ? true : false;
+		}
+		
+    int unlit = 0;
+		IGameProperty* pUnlit = pCont->QueryProperty(_T("unlit"));
+		if (pUnlit)
+		{
+			pUnlit->GetPropertyValue(unlit);
+			m_lightingOff = unlit ? true : false;
+		}
+
+		Point4 transColor;
+		IGameProperty* pTransColor = pCont->QueryProperty(_T("trans_color"));
+		if (pTransColor)
+		{
+			pTransColor->GetPropertyValue(transColor);
+		}
+
+		IGameProperty* pOpacity = pCont->QueryProperty(_T("transparency"));
+		if (pOpacity)
+		{
+			pOpacity->GetPropertyValue(m_opacity);
+			m_opacity = 1.0f - (m_opacity * ((transColor.x + transColor.y + transColor.z) / 3.0f));
+			if (m_opacity < 1.0f)
+				m_isTransparent = true;
+		}
+
+		float glossiness = 0.0f;
+		IGameProperty* pShininess = pCont->QueryProperty(_T("reflectivity"));
+		if (pShininess)
+		{
+			pShininess->GetPropertyValue(glossiness);
+			m_shininess = 255.0f * glossiness;
+		}
+
+		Point4 luminanceColor;
+		IGameProperty* pLuminanceColor = pCont->QueryProperty(_T("emissionColor"));
+		if (pLuminanceColor)
+		{
+			pLuminanceColor->GetPropertyValue(luminanceColor);
+		
+			m_emissive.x = luminanceColor.x;
+			m_emissive.y = luminanceColor.y;
+			m_emissive.z = luminanceColor.z;
+			m_emissive.w = m_opacity;
+		}
+
+		IGameProperty* pDiffuse = pCont->QueryProperty(_T("base_color"));
+		if (pDiffuse)
+		{
+			Point4 diffuse;
+			pDiffuse->GetPropertyValue(diffuse);
+			m_diffuse.x = diffuse.x;
+			m_diffuse.y = diffuse.y;
+			m_diffuse.z = diffuse.z;
+			m_diffuse.w = m_opacity;
+
+			m_ambient.x = diffuse.x;
+			m_ambient.y = diffuse.y;
+			m_ambient.z = diffuse.z;
+			m_ambient.w = m_opacity;
+		}
+
+		IGameProperty* pSpecular = pCont->QueryProperty(_T("specularcolor"));
+		if (pSpecular)
+		{
+			Point4 specular;
+			pSpecular->GetPropertyValue(specular);
+			m_specular.x = specular.x;
+			m_specular.y = specular.y;
+			m_specular.z = specular.z;
+			m_specular.w = 1.0;
+		}
+
+		float diffAmount = 1.0f;
+		IGameProperty* pDiffuseMul = pCont->QueryProperty(_T("base_weight"));
+		if (pDiffuseMul)
+		{
+			pDiffuseMul->GetPropertyValue(diffAmount);
+		}
+
+		IGameProperty* pDiffuseMap = pCont->QueryProperty(_T("base_color_map"));
+		m_hasDiffuseMap = loadManualTexture(pDiffuseMap, ID_DI, diffAmount);
+
+		IGameProperty* pBumpMap = pCont->QueryProperty(_T("normalMap"));
+		m_hasBumpMap = loadManualTexture(pBumpMap, ID_BU, 1.0);
+
+		IGameProperty* pIllMap = pCont->QueryProperty(_T("emissionMap"));
+		m_hasIlluminationMap = loadManualTexture(pIllMap, ID_SI, 1.0);
+
+		//remove emissive color
+		if (m_hasIlluminationMap)
+		{
+			m_emissive.x = 0.0f;
+			m_emissive.y = 0.0f;
+			m_emissive.z = 0.0f;
+			m_emissive.w = m_opacity;
+		}
+
+		IGameProperty* pRoughnessMap = pCont->QueryProperty(_T("roughness_map"));
+		m_hasRoughnesspMap = loadManualTexture(pRoughnessMap, ID_SH, 1.0);
+
+		IGameProperty* pMetalnessMap = pCont->QueryProperty(_T("metalness_map"));
+		m_hasMetalnessMap = loadManualTexture(pMetalnessMap, ID_RR, 1.0); // ID_RR used here to export texture file but do not apply
+
+		IGameProperty* pAmbientOcclusionMap = pCont->QueryProperty(_T("ambientOcclusionMap"));
+		m_hasOcclusionMap = loadManualTexture(pAmbientOcclusionMap, ID_RR, 1.0); // ID_RR used here to export texture file but do not apply
 	}
 
 	void ExMaterial::loadArchAndDesignMaterial(IGameMaterial* pGameMaterial)
@@ -760,8 +1004,7 @@ namespace EasyOgreExporter
 		}
 
 		IGameProperty* pDiffuseMap = pCont->QueryProperty(_T("diff_color_map"));
-		loadManualTexture(pDiffuseMap, ID_DI, diffAmount);
-		m_hasDiffuseMap = true;
+		m_hasDiffuseMap = loadManualTexture(pDiffuseMap, ID_DI, diffAmount);
 	}
 
 	void ExMaterial::loadArchitectureMaterial(IGameMaterial* pGameMaterial)
@@ -840,8 +1083,7 @@ namespace EasyOgreExporter
 		}
 
 		IGameProperty* pDiffuseMap = pCont->QueryProperty(_T("diffuseMap"));
-		loadManualTexture(pDiffuseMap, ID_DI, diffAmount);
-		m_hasDiffuseMap = true;
+		m_hasDiffuseMap = loadManualTexture(pDiffuseMap, ID_DI, diffAmount);
 	}
 
 	void ExMaterial::loadStandardMaterial(IGameMaterial* pGameMaterial)
@@ -849,10 +1091,11 @@ namespace EasyOgreExporter
 		Mtl* maxMat = pGameMaterial->GetMaxMaterial();
 		StdMat2* smat = 0;
 
-    if(maxMat->ClassID() == Class_ID(DMTL_CLASS_ID, 0))
+		if (maxMat->ClassID() == Class_ID(DMTL_CLASS_ID, 0))
 		{
 			smat = static_cast<StdMat2*>(maxMat);
 		}
+		else return;
 
 		//Get extra material settings
 		pGameMaterial->GetOpacityData()->GetPropertyValue(m_opacity, 0);
@@ -1495,19 +1738,42 @@ namespace EasyOgreExporter
 			if(!pGameMaterial->IsEntitySupported())
 			{
 #ifdef UNICODE
-				std::wstring matClass_w = m_GameMaterial->GetClassName();
+				std::wstring matClass_w = pGameMaterial->GetClassName();
 				std::string matClass;
 				matClass.assign(matClass_w.begin(),matClass_w.end());
 #else
-				std::string matClass = m_GameMaterial->GetClassName();
+				std::string matClass = pGameMaterial->GetClassName();
 #endif
+				EasyOgreExporterLog("load Material : %s...\n", matClass.c_str());
+
+				//enumerate material properties
+				//MatProc* proccy = new MatProc();
+				//PropertyEnum* prope = static_cast<PropertyEnum*>(proccy);
+				//IPropertyContainer* pCont = pGameMaterial->GetIPropertyContainer();
+				//pCont->EnumerateProperties(*prope);
 
 				// Architectural material
-				if(matClass == "Architectural")
+				// Class names are localized in non-English Max builds (a Chinese Max does not return "Physical
+				// Material" but the translated name, and the string match used to fail silently, exporting an
+				// empty pass) : match by class id, keep the names only as a fallback.
+				Mtl* pMaxMaterial = pGameMaterial->GetMaxMaterial();
+				Class_ID matId = pMaxMaterial ? pMaxMaterial->ClassID() : Class_ID(0, 0);
+#ifndef PHYSICALMATERIAL_CLASS_ID
+// defined in the Max 2017+ plugapi.h, the value is stable across versions
+#define PHYSICALMATERIAL_CLASS_ID Class_ID(0x3d6b1cec, 0xdeadc001)
+#endif
+#ifndef ARCHITECTURALMATERIAL_CLASS_ID
+#define ARCHITECTURALMATERIAL_CLASS_ID Class_ID(0x13d11bbe, 0x691e3037)
+#endif
+				if (matId == ARCHITECTURALMATERIAL_CLASS_ID || matClass == "Architectural")
 					loadArchitectureMaterial(pGameMaterial);
 				//Mental ray Arch & Design material
 				else if(matClass == "Arch & Design")
 					loadArchAndDesignMaterial(pGameMaterial);
+				else if (matClass == "glTF Material")
+					loadGltfMaterial(pGameMaterial);
+				else if (matId == PHYSICALMATERIAL_CLASS_ID || matClass == "Physical Material")
+					loadPhysicalMaterial(pGameMaterial);
 				else
 				{
 					EasyOgreExporterLog("Warning: Non supported material : %s... enumerate properties\n", matClass.c_str());
@@ -1521,8 +1787,20 @@ namespace EasyOgreExporter
 			}
 			else
 			{
+#ifdef UNICODE
+				std::wstring matClass_w = pGameMaterial->GetClassName();
+				std::string matClass;
+				matClass.assign(matClass_w.begin(), matClass_w.end());
+#else
+				std::string matClass = pGameMaterial->GetClassName();
+#endif
+				EasyOgreExporterLog("load Material : %s...\n", matClass.c_str());
 				loadStandardMaterial(pGameMaterial);
 			}
+		}
+		else
+		{
+			EasyOgreExporterLog("Unsupported Material detected\n");
 		}
 		return true;
 	}
@@ -1822,16 +2100,20 @@ namespace EasyOgreExporter
 					if((m_textures[i].type != ID_DI) && (lod > 0))
 						continue;
 
+					//skip export only textures
+					if (m_textures[i].type == ID_RR)
+						continue;
+
 					//do not use other textures for ambient pass
 					if((pass == ExShader::SP_AMBIENT) && ((m_textures[i].type != ID_AM) && (m_textures[i].type != ID_DI) && (m_textures[i].type != ID_SI) && (m_textures[i].type != ID_RL)))
 						continue;
 
 					// do not use this textures for light pass
-          if ((pass == ExShader::SP_LIGHT_MULTI) && ((m_textures[i].type == ID_SI) || isMask))
+          if ((pass == ExShader::SP_LIGHT_MULTI) && ((m_textures[i].type == ID_SI) || (m_textures[i].type == ID_SH) || isMask))
 						continue;
 
 					// don't export normal and specular maps for non supported technique
-					if((pass == ExShader::SP_NOSUPPORT) && ((m_textures[i].type == ID_BU) || (m_textures[i].type == ID_SP) || isMask))
+					if((pass == ExShader::SP_NOSUPPORT) && ((m_textures[i].type == ID_BU) || (m_textures[i].type == ID_SP) || (m_textures[i].type == ID_SH) || isMask))
 						continue;
 
           //ignore masked texture for basic mat
@@ -1858,8 +2140,11 @@ namespace EasyOgreExporter
 					case ID_BU:
 						outMaterial << "Normal";
 						break;
+					case ID_SH:
+						outMaterial << "Roughness";
+						break;
 					case ID_SI:
-						outMaterial << "Self-Illumination";
+						outMaterial << "Emissive";
 						break;
           case ID_RL:
             outMaterial << "Reflect";
@@ -1946,6 +2231,7 @@ namespace EasyOgreExporter
             {
             case ID_AM:
             case ID_SI:
+						case ID_SH:
               outMaterial << "\t\t\t\tcolour_op add\n";
               break;
             default:
