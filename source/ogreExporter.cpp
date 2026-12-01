@@ -1033,7 +1033,7 @@ bool OgreExporter::exportScene()
   Ogre::LogManager::getSingleton().createLog("Ogre.log", true);
   Ogre::ResourceGroupManager rgm;
   Ogre::MeshManager meshMgr;
-  Ogre::OldSkeletonManager skelMgr;
+  Ogre::SkeletonManager skelMgr;
   Ogre::MaterialManager matMgr;
   Ogre::DefaultHardwareBufferManager hardwareBufMgr;
   Ogre::LodStrategyManager lodstrategymanager;  

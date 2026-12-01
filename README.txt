@@ -15,12 +15,28 @@ Ogre forum thread : http://www.ogre3d.org/forums/viewtopic.php?f=8&t=68688
 
 Documentation (docs/ directory) :
  - docs/使用说明.md       : user guide - install, export dialog reference, Ogre version choice, FAQ (Chinese)
- - docs/Max2022Support.md : 3ds Max 2022 support - dependency layout, source adaptations, build & verification notes (Chinese)
+ - docs/使用说明.md, section 6 : 3ds Max 2022 support - dependency layout, source adaptations, build & verification notes (Chinese)
+ 
 #Version 3.2.5 : November 30 2026
 
 	- (EasyOgreExporter.dle for 3ds max 2025)Add support for physical material and glft material
 	- (EasyOgreExporter.dle for 3ds max 2025)Add support for physical material and glft material
 	
+	December 1 2026 (Max 2022 build)
+	- the Max 2022 configuration now links the Ogre 13.6.5 SDK (official prebuilt, msvc141-x64, dynamic) instead of 14.6.
+	  The source tree was refreshed on November 30 with the 3.2.5 code line, which still uses the Ogre 1.x era skeleton
+	  API (OldSkeletonManager / OldBone / OldNodeAnimationTrack, removed in Ogre 13) and morphChannel::Points(), which
+	  the Max 2022 SDK no longer exposes. Re-applied adaptations : Old* classes -> SkeletonManager / Bone /
+	  NodeAnimationTrack in ExSkeleton.cpp and ogreExporter.cpp (the modern names also exist in Ogre 1.x, so no version
+	  guard is needed) ; morphChannel::Points() -> mPoints behind MAX_VERSION_MAJOR >= 24 in ExMesh.cpp. The two
+	  Ogre 14 only items of 3.2.4 (single-arg reorganiseBuffers, enablePre1_8Formats) are no longer needed with 13.6.5
+	- ext\ogre3d_secure_scl\vs15\x64 (include, lib\Release, bin) are junctions, now pointing at F:\Ogre\ogre-sdk-v13.6.5-msvc141-x64 ;
+	  the project file itself is unchanged (the 14.6 SDK is still on disk, switching back = re-point the junctions)
+	- output\x64\vs12\Release Max 2022 : EasyOgreExporter.dle 584,192 bytes + the 13.6.5 OgreMain.dll / OgreMeshLodGenerator.dll
+	  (copied by the PostBuild step, hash-identical to the SDK). Build : 0 errors, imports = OgreMain.dll,
+	  OgreMeshLodGenerator.dll, Max DLLs, modern SkeletonManager symbols
+	- NOT yet verified : runtime in Max 2022 for this build (skeletal animation and morph targets are the touched code paths)
+
 #Version 3.2.4 : November 30 2026
 
  - Native 3ds Max 2022 (x64) support : new "Release Max 2022|x64" configuration in EasyOgreExporter_vs15.vcxproj,
@@ -35,10 +51,16 @@ Documentation (docs/ directory) :
    ship as a single .dle). See "Build" below for the reason
  - Max 2022 SDK adaptation : ClassDesc::NonLocalizedClassName(), GetMasterUnitInfo -> GetSystemUnitInfo
  - Installer (setup\setup.iss) : Inno Setup 6 compatibility (MinVersion 6.1sp1, {commonpf}, removed the
-   replacesameversion flags), 2021 component reuses the 2020 binary, 2022 component installs .dle + 2 Ogre DLLs
+   replacesameversion flags), 2021 component reuses the 2020 binary, 2022 component installs .dle + 2 Ogre DLLs,
+   new 2025 component (3ds Max / 3ds Max Design) installs output\x64\vs12\Release Max 2025\EasyOgreExporter.dle
+ - 3ds Max 2025 (x64) : the .dle in output\x64\vs12\Release Max 2025 was built OUTSIDE this repository (there is
+   no "Release Max 2025" project configuration here). dumpbin : Ogre linked statically (no OgreMain.dll import),
+   linked with VS2022 14.44, depends on the VC++ 2015-2022 runtime (VCRUNTIME140_1.dll)
  - Verified on Max 2022 : plugin loads, export runs and produces .scene / .material / .mesh (Latest format)
    NOT yet verified : Ogre 1.4 export after the fix, skeletal animation, DDS conversion, CG programs,
    camera / light export, installer end-to-end run
+ - Note (December 1 2026) : the Max 2022 build has since moved to the Ogre 13.6.5 SDK and the source adaptations
+   above were superseded, see 3.2.5
 
 #Version 3.2.0 : September 25 2018
 
@@ -87,14 +109,17 @@ Ogre version selector (export dialog) :
 Install
 -------
 
-Automatic : run setup\release\EOEMax.exe (built from setup\setup.iss with Inno Setup 6, about 49 MB, all Max versions).
+Automatic : run setup\release\EOEMax.exe (built from setup\setup.iss with Inno Setup 6, about 50 MB, all Max versions).
  Only the Max installations detected through the ADSK_3DSMAX_x64_<year> / ADSK_MAXDES_x64_<year> environment
  variables are listed in the components page; the installer also runs the matching VC++ redistributable.
 
 Manual : close 3ds Max first (otherwise the .dle is locked), then copy the files from
  output\x64\vs12\Release Max <year>\ into <Max install dir>\plugins\
- - Max 9 .. 2022 (and 2021, which reuses the 2022 build) : EasyOgreExporter.dle only (Ogre linked statically)
- - Max 2022 : EasyOgreExporter.dle + OgreMain.dll + OgreMeshLodGenerator.dll (Ogre linked dynamically)
+ - Max 9 .. 2020 (and 2021, which reuses the 2020 build - setup.iss points the 2021 component at the 2020 .dle) : EasyOgreExporter.dle only (Ogre linked statically)
+ - Max 2022 : EasyOgreExporter.dle + OgreMain.dll + OgreMeshLodGenerator.dll (Ogre 13.6.5 linked dynamically)
+ - Max 2025 : EasyOgreExporter.dle only (Ogre linked statically; built outside this repository)
+ - VC++ runtime : the v143 builds (2022 / 2025) need a VC++ 2015-2022 runtime that ships VCRUNTIME140_1.dll.
+   The redist bundled with the installer is 14.16 (no such DLL); 3ds Max 2022+ installs a newer one itself.
 
 Check : Customize > Plug-in Manager > EasyOgreExporter.dle should read "Loaded".
 Export settings are stored in <PlugCFG dir>\EasyOgreExporter\config.xml, the export log is written as
@@ -130,20 +155,25 @@ A) Legacy configurations (Max 9 .. 2020) : Ogre linked STATICALLY
    Exact paths : AdditionalIncludeDirectories / AdditionalLibraryDirectories of the configuration.
 
 B) Max 2022 configuration ("Release Max 2022|x64") : Ogre linked DYNAMICALLY
- - Ogre 14.6 SDK (official prebuilt, msvc142-x64) under ext/ogre3d_secure_scl/vs15/x64 :
-   include/ and bin/ (junctions are fine), lib/Release/ holding the .lib files
-   Note : ext/ogre3d_secure_scl/vs15/x64/lib/Release is shared with the vs15 "Release Max 2022" configuration.
+ - Ogre 13.6.5 SDK (official prebuilt, msvc141-x64, dynamic build) under ext/ogre3d_secure_scl/vs15/x64 :
+   include/, lib\Release\ and bin\ are junctions to the SDK (F:\Ogre\ogre-sdk-v13.6.5-msvc141-x64 since December 1 2026,
+   the 14.6 SDK before). Switching the SDK = re-point the three junctions, the project file does not change
+   Note : ext/ogre3d_secure_scl/vs15/x64/lib/Release is shared with the vs15 "Release Max 2020" configuration.
    With the official SDK in place that configuration does NOT link (it needs the *Static.lib set).
  - 3ds Max 2022 SDK : include/ (plus CS/, IGame/, the Morpher sample headers and wm3.h) in ext/2022/include,
    lib/x64/Release (+ Morpher.lib) in ext/2022/libx64
  - NVIDIA Texture Tools 2.0.8 sources + static libs in ext/nvdtx (libs under ext/nvdtx/sdkx64vs15/lib/static)
  - TinyXML sources compiled directly by the project (E:\dependencies\tinyxml in the current project file)
  - no MFC on the build machine : ext/2022/rc_shim/afxres.h is a minimal replacement used by the .rc
+ - Source adaptations for this configuration : Old* skeleton classes -> modern Ogre names (removed in Ogre 13),
+   morphChannel::Points() -> mPoints (Max 2022 SDK, guarded by MAX_VERSION_MAJOR >= 24), GetMasterUnitInfo ->
+   GetSystemUnitInfo, ClassDesc::NonLocalizedClassName()
 
    msbuild EasyOgreExporter_vs15.vcxproj /t:Build /p:Configuration="Release Max 2022" /p:Platform=x64 /m
 
  The PostBuild step copies OgreMain.dll and OgreMeshLodGenerator.dll next to the produced .dle.
- A full rebuild takes about 30 s and produces output\x64\vs12\Release Max 2022\EasyOgreExporter.dle (578 KB).
+ A full rebuild takes a few minutes (the nvtt / nvdtx / squish sources are compiled into the .dle) and produces
+output\x64\vs12\Release Max 2022\EasyOgreExporter.dle (570 KB) plus the two Ogre DLLs.
 
 Why the difference : the official Ogre SDKs for Windows (13.6.5, 14.6, ...) are dynamic builds. Their lib/*.lib
 are import libraries (dumpbin shows __imp_ symbols and bin/OgreMain.dll is present), not static libs.
@@ -164,5 +194,7 @@ into a real line break and corrupt the project file.
 Known limitations
 -----------------
  - Export only : this code base contains the SceneExport plugin, no Ogre -> Max importer
- - Max 2022 build : see the "NOT yet verified" list of version 3.2.4 above
- - The legacy .dle files shipped in output\ (Max 9 .. 2022) were built by the original author and were not rebuilt here
+ - Max 2022 build (Ogre 13.6.5, December 1 2026) : not yet verified at runtime in Max 2022, see version 3.2.5 above
+ - The legacy .dle files shipped in output\ (Max 9 .. 2020) were built by the original author and were not rebuilt here
+ - The Max 2025 .dle in output\x64\vs12\Release Max 2025 was built outside this repository : no project configuration,
+   no Ogre version information and no runtime verification are available for it here

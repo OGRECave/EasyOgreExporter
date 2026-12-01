@@ -1357,7 +1357,12 @@ namespace EasyOgreExporter
       {
         EasyOgreExporterLog("Exporting Morph target: %s with %d vertices.\n", posename.c_str(), numMorphVertices);
 
+#if defined(MAX_VERSION_MAJOR) && MAX_VERSION_MAJOR >= 24
+        // Max 2022 SDK: morphChannel::Points() is gone, mPoints is the public std::vector<Point3>
+        std::vector<Point3> vmPoints = pMorphChannel->mPoints;
+#else
         std::vector<Point3> vmPoints = pMorphChannel->Points();
+#endif
         if (m_params.useSharedGeom)
         {
           // Create a new pose for the ogre mesh

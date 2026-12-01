@@ -7,8 +7,8 @@
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
 AppId={{7EA7B4BC-CE4C-4DC8-95AB-AAACC58FB34C}
 AppName=Easy Ogre Exporter
-AppVersion=Easy Ogre Exporter 3.2.4
-AppPublisher=Bastien Bourineau
+AppVersion=Easy Ogre Exporter 3.2.5
+AppPublisher=Bastien Bourineau(andyhebear)
 AppPublisherURL=http://www.openspace3d.com
 AppSupportURL=http://www.openspace3d.com
 AppUpdatesURL=http://www.openspace3d.com
@@ -20,17 +20,17 @@ Compression=lzma
 SolidCompression=true
 UninstallDisplayIcon=
 InternalCompressLevel=max
-VersionInfoVersion=3.2.4
-VersionInfoCompany=Bastien Bourineau
+VersionInfoVersion=3.2.5
+VersionInfoCompany=Bastien Bourineau(https://github.com/andyhebear/EasyOgreExporter)
 VersionInfoDescription=Easy Ogre Exporter
-VersionInfoCopyright=Bastien Bourineau 2019
+VersionInfoCopyright=Bastien Bourineau 2019(andyhebear 2027)
 ; Inno Setup 6.x requires >= 6.1 (Vista/XP no longer supported)
 MinVersion=6.1sp1
-AppCopyright=Bastien Bourineau 2022
+AppCopyright=Bastien Bourineau 2022(andyhebear 2027)
 DisableProgramGroupPage=yes
 UsePreviousAppDir=false
 DisableDirPage=yes
-AppVerName=Easy Ogre Exporter 3.2.4
+AppVerName=Easy Ogre Exporter 3.2.5
 FlatComponentsList=False
 ; SignTool disabled for local builds: 'i-maginer' exists only in the original author's Inno IDE
 ;SignTool=i-maginer
@@ -62,7 +62,7 @@ Source: "..\output\x64\vs12\Release Max 2018\EasyOgreExporter.dle"; DestDir: "{%
 Source: "..\output\x64\vs12\Release Max 2019\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2019}\plugins"; Flags: ignoreversion 64bit; Components: Max2019x64  
 Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2020}\plugins"; Flags: ignoreversion 64bit; Components: Max2020x64 
 Source: "..\output\x64\vs12\Release Max 2020\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2021}\plugins"; Flags: ignoreversion 64bit; Components: Max2021x64
-; Max 2022 uses the native vs15 build (Ogre 14.6 dynamic runtime). See docs\Max2022Support.md
+; Max 2022 uses the native vs15 build (Ogre 13.6.5 dynamic runtime: the 2 DLLs below must sit next to the .dle). See the user guide in docs\ (section 6)
 Source: "..\output\x64\vs12\Release Max 2022\EasyOgreExporter.dle"; DestDir: "{%ADSK_3DSMAX_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: Max2022x64
 Source: "..\output\x64\vs12\Release Max 2022\OgreMain.dll"; DestDir: "{%ADSK_3DSMAX_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: Max2022x64
 Source: "..\output\x64\vs12\Release Max 2022\OgreMeshLodGenerator.dll"; DestDir: "{%ADSK_3DSMAX_x64_2022}\plugins"; Flags: ignoreversion 64bit; Components: Max2022x64
