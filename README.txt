@@ -35,7 +35,12 @@ Documentation (docs/ directory) :
 	- output\x64\vs12\Release Max 2022 : EasyOgreExporter.dle 584,192 bytes + the 13.6.5 OgreMain.dll / OgreMeshLodGenerator.dll
 	  (copied by the PostBuild step, hash-identical to the SDK). Build : 0 errors, imports = OgreMain.dll,
 	  OgreMeshLodGenerator.dll, Max DLLs, modern SkeletonManager symbols
-	- NOT yet verified : runtime in Max 2022 for this build (skeletal animation and morph targets are the touched code paths)
+	- Physical Material on Max 2022 : materials were dispatched by IGame IsEntitySupported() and by the ENGLISH class name ;
+	  GetClassName() returns the localized name on a non-English Max ("Physical Material" never matches on a Chinese UI),
+	  so the Physical Material fell through and was written with default values only. It is now dispatched by
+	  PHYSICALMATERIAL_CLASS_ID before those checks ; refl_weight (absent in 2022, present in newer SDKs) falls back to
+	  reflectivity ; the missing return paths of loadManualTexture (C4715) are closed
+	- NOT yet verified : runtime in Max 2022 for this build (skeletal animation, morph targets and the Physical Material fix)
 
 #Version 3.2.4 : November 30 2026
 

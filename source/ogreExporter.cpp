@@ -39,7 +39,7 @@
 
 
 //Exporter version
-float EXVERSION = 3.23f;
+float EXVERSION = 3.25f;
 
 namespace EasyOgreExporter
 {
@@ -1011,6 +1011,10 @@ bool OgreExporter::exportScene()
   {
     EasyOgreExporter::EasyOgreExporterLogFile::SetPath(logFileName.data());
   }
+  // Stamp the log with the running build : Max keeps the previously loaded .dle in memory until it is
+  // restarted, so an export done with an outdated plugin is otherwise hard to spot (the timestamp of
+  // this translation unit's compile is shown).
+  EasyOgreExporter::EasyOgreExporterLogFile::Log("EasyOgreExporter(https://github.com/andyhebear/EasyOgreExporter) v%.2f (built %s %s)\n", EXVERSION, __DATE__, __TIME__);
 
 
 #if defined(WIN32)

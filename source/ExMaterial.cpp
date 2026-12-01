@@ -1738,11 +1738,11 @@ namespace EasyOgreExporter
 			if(!pGameMaterial->IsEntitySupported())
 			{
 #ifdef UNICODE
-				std::wstring matClass_w = m_GameMaterial->GetClassName();
+				std::wstring matClass_w = pGameMaterial->GetClassName();
 				std::string matClass;
 				matClass.assign(matClass_w.begin(),matClass_w.end());
 #else
-				std::string matClass = m_GameMaterial->GetClassName();
+				std::string matClass = pGameMaterial->GetClassName();
 #endif
 				EasyOgreExporterLog("load Material : %s...\n", matClass.c_str());
 
@@ -1753,14 +1753,26 @@ namespace EasyOgreExporter
 				//pCont->EnumerateProperties(*prope);
 
 				// Architectural material
-				if(matClass == "Architectural")
+				// Class names are localized in non-English Max builds (a Chinese Max does not return "Physical
+				// Material" but the translated name, and the string match used to fail silently, exporting an
+				// empty pass) : match by class id, keep the names only as a fallback.
+				Mtl* pMaxMaterial = pGameMaterial->GetMaxMaterial();
+				Class_ID matId = pMaxMaterial ? pMaxMaterial->ClassID() : Class_ID(0, 0);
+#ifndef PHYSICALMATERIAL_CLASS_ID
+// defined in the Max 2017+ plugapi.h, the value is stable across versions
+#define PHYSICALMATERIAL_CLASS_ID Class_ID(0x3d6b1cec, 0xdeadc001)
+#endif
+#ifndef ARCHITECTURALMATERIAL_CLASS_ID
+#define ARCHITECTURALMATERIAL_CLASS_ID Class_ID(0x13d11bbe, 0x691e3037)
+#endif
+				if (matId == ARCHITECTURALMATERIAL_CLASS_ID || matClass == "Architectural")
 					loadArchitectureMaterial(pGameMaterial);
 				//Mental ray Arch & Design material
 				else if(matClass == "Arch & Design")
 					loadArchAndDesignMaterial(pGameMaterial);
 				else if (matClass == "glTF Material")
 					loadGltfMaterial(pGameMaterial);
-				else if (matClass == "Physical Material")
+				else if (matId == PHYSICALMATERIAL_CLASS_ID || matClass == "Physical Material")
 					loadPhysicalMaterial(pGameMaterial);
 				else
 				{
@@ -1776,11 +1788,11 @@ namespace EasyOgreExporter
 			else
 			{
 #ifdef UNICODE
-				std::wstring matClass_w = m_GameMaterial->GetClassName();
+				std::wstring matClass_w = pGameMaterial->GetClassName();
 				std::string matClass;
 				matClass.assign(matClass_w.begin(), matClass_w.end());
 #else
-				std::string matClass = m_GameMaterial->GetClassName();
+				std::string matClass = pGameMaterial->GetClassName();
 #endif
 				EasyOgreExporterLog("load Material : %s...\n", matClass.c_str());
 				loadStandardMaterial(pGameMaterial);
